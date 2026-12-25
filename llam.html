@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LLAM 档案 · 棍母语 lo-lu-an mu · 历史与棍母经</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#12151a;--panel2:#171b22;--line:#2b323d;--tx:#e8ebf0;--mu:#939ca8;--gd:#ffd978;--gd2:#d8b56a;--rd:#e05555;--gr:#58c9a4;--bl:#74a7ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:var(--tx);line-height:1.65;
+background:radial-gradient(900px 420px at 85% -10%,rgba(216,181,106,.16),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 1px,transparent 1px 42px),var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.mark{width:32px;height:32px;border:1px solid var(--gd2);display:grid;place-items:center;color:var(--gd);background:#18140a;border-radius:6px;font-family:monospace}
+.brand small{display:block;color:var(--mu);font-weight:400;font-size:11px;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:13px;color:var(--mu);padding:6px 10px;border-radius:8px;border:1px solid transparent}
+nav a:hover{color:var(--tx);background:var(--panel);border-color:var(--line)}
+nav a.active{color:var(--gd);background:#1d170b;border-color:#5c4a20}
+main{padding:24px 0 60px}
+.hero{padding:28px 0 18px;border-bottom:1px dashed var(--line)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--gd);border:1px solid #4d3e1e;background:#1a160d;padding:3px 10px;border-radius:99px}
+h1{font-size:clamp(28px,4vw,44px);margin:12px 0 8px;color:var(--gd)}
+.mono{font-family:ui-monospace,Consolas,monospace;color:var(--gd)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+h2{color:var(--gd);margin:0 0 12px;font-size:21px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h3{color:var(--gd2);margin:16px 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mu);background:#141820;position:sticky;top:0}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;border:1px solid var(--line);color:var(--mu);margin:2px 4px 2px 0}
+.tag.gd{color:var(--gd);border-color:#5c4a20;background:#2a2212}
+.tag.gr{color:var(--gr);border-color:#235244;background:#12251f}
+.tag.rd{color:var(--rd);border-color:#5e2b2b;background:#2a1515}
+.tag.bl{color:var(--bl);border-color:#27406b;background:#131d30}
+.scroll{max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.syll{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;max-height:480px;overflow:auto;padding:6px}
+.syl{background:#12161d;border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12px}
+.syl b{color:var(--gd);font-family:monospace;font-size:13px}.syl span{display:block;color:var(--mu);font-size:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select,button{font:inherit;color:var(--tx);background:#11151c;border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:none}
+button{cursor:pointer;background:#2a2212;border-color:#6b5425;color:var(--gd);font-weight:700}
+button.sec{background:#1a2029;border-color:var(--line);color:var(--tx)}
+.sutra{background:#0e1015;border:1px solid #3a2f18;border-radius:12px;padding:16px;font-size:14px;max-height:720px;overflow:auto}
+.sutra h4{color:var(--gd);margin:18px 0 6px;font-size:16px;border-bottom:1px dashed #4a3a1c;padding-bottom:4px}
+.sutra p{margin:6px 0;color:#cfd5de}
+.sutra .dark{color:#f08a8a}
+.sutra .lit{color:var(--gd)}
+.sutra .charm{background:#1a1409;border:1px dashed #5c4a20;border-radius:8px;padding:8px 10px;margin:8px 0;font-family:monospace;color:var(--gd);font-size:13px;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mu);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap tb">
+  <div class="brand"><div class="mark">LL</div><div>中止档案局<small>LLAM = lo-lu-an mu · 棍母语</small></div></div>
+  <nav>
+    <a href="index.html">首页</a><a href="products.html">中止食品</a><a class="active" href="llam.html">LLAM 档案</a><a href="learningllam.html">学习 LLAM</a><a href="about.html">关于档案</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">LANGUAGE ARCHIVE · LO-LU-AN MU · 137 LEGAL SYLLABLES</span>
+    <h1>LLAM · 棍母语档案</h1>
+    <p class="mono">LLAM = lo-lu-an mu（地下人/棍母人的语言）</p>
+    <p>本源词 <b class="mono">no-ka-si-mo</b> = no（不）+ ka（能）+ si（看）+ mo（物）= 不能看物 = 空气 / 生命本源 / 棍母。本档案不使用任何拼音注音。取消 <span class="mono">-m</span> 韵尾后，合法音节为 <b>137</b> 个（V/零辅音 11 + CV 63 + CVn 63）。<span class="mono">nem-</span> 仅作活物复数前缀例外，不作韵尾词根。</p>
+  </div>
+
+  <section>
+    <h2>一、音系与发音方式</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>元音与辅音</h3>
+        <p>元音 5：<span class="mono">a e i o u</span>；独立音节：<span class="mono">ou</span>。<br>
+        辅音 13：<span class="mono">b p d t g k m n s z l w y</span>。<br>
+        韵尾：只允许 <span class="mono">-n</span>；<b>无 -m 韵尾</b>（nem- 前缀除外）。<br>
+        禁则：无 <span class="mono">wu / wun</span>，无 <span class="mono">yi / yin</span>，<span class="mono">ou</span> 独立不拆。</p>
+      </div>
+      <div class="card">
+        <h3>汉语式送气对立</h3>
+        <p><span class="mono">b/p</span>、<span class="mono">d/t</span>、<span class="mono">g/k</span> 按汉语拼音式“不送气 / 送气”区分，不按清浊对立。无声调、无复辅音、等时音节，适合吟诵与齐唱。</p>
+      </div>
+      <div class="card">
+        <h3>与道本语相比</h3>
+        <p>道本语约 90 多音节、只有 -n 尾、无送气对立；LLAM 137 音节、有汉语式送气对立、词根更硬、语法标记更少（无 li/e），精确表达更短更清楚。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、完整南北历史（北棍母国 / 南棍母国 / 道理国 / 神圣棍母帝国）</h2>
+    <div class="card">
+      <p><b>1. 分裂：</b>起初棍母国内有两个人因小摩擦争执，越闹越大，最终国家分裂，形成北方<b>北棍母国</b>与南方<b>南棍母国</b>，互相攻伐。</p>
+      <p><b>2. 外敌与本源之患：</b>战争正烈时，东边十六国趁机入侵；西边出现邪恶的<b>答辩死亡本源</b>（污染水、污染生命、污染 <span class="mono">no-ka-si-mo</span>），答辩人与外敌合流做坏。</p>
+      <p><b>3. 觉醒与合一：</b>南北看见太阳消失、本源被污，醒悟同根同源、同属 <span class="mono">no-ka-si-mo</span>，含泪停战、合并力量，共同除答辩、逐外敌。</p>
+      <p><b>4. 道理国立国：</b>战后，南棍母国因边界与立场特殊，另立新国，名<b>道理国</b>（<span class="mono">te pa ma</span>，正道之国）。道理国与棍母国同宗同源（<span class="mono">ba gen</span>），国民说话能互通、能听懂；两国都极度厌恶答辩。</p>
+      <p><b>5. 漫长分离与和好：</b>时间流逝、月月年年，两国隔界而生命相连；道理国民说“从前同根”，棍母国民说“共好太阳”。最终含泪和好，复归一统。</p>
+      <p><b>6. 神圣棍母帝国：</b>建立<b>神圣棍母帝国</b>（<span class="mono">ma-ka-an no-ka-si-mo ma-an to</span>），既信奉棍母（<span class="mono">wi no-ka-si-mo</span>），又讲道理、走正道（<span class="mono">ke te pa</span>），完成“本源信仰 + 道理国理性”合流。</p>
+      <p class="mono" style="margin-top:10px">南北验证：北 = 北棍母国（ten no-ka-si-mo ma）｜南 = 南棍母国（nan no-ka-si-mo ma）→ 战后为道理国（te pa ma）</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、核心词根与固定复合</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>40+ 核心（原版不改）</h3>
+        <p><b>代词/指示：</b>ou 我｜in 你｜ate 他/她/它｜ti 这｜ta 那<br>
+        <b>名词：</b>an 人｜mo 物｜ko 食｜lu 水｜to 屋/容器｜te 路｜ki 五/手｜lo 处｜pe 面｜mi 心｜sa 事｜su 日/已｜le 月/将｜wa 火/行<br>
+        <b>数字：</b>ba 一｜da 二｜ga 三｜za 四｜ki 五<br>
+        <b>动形：</b>wi 想｜ku 吃喝｜la 去｜ke 做｜mu 说｜ka 能｜pi 给｜si 看｜ya 在/的｜pa 好｜na 坏｜ma 大/比｜ni 小/比｜no 不｜pu 除<br>
+        <b>前缀：</b>nem- 活物复数｜we- 分化同形</p>
+      </div>
+      <div class="card">
+        <h3>关键固定复合</h3>
+        <p><span class="mono">no-ka-si-mo</span> 棍母/空气/生命本源｜<span class="mono">ka-wa-mo</span> 生命｜<span class="mono">lo-lu-an</span> 地下/棍母人｜<span class="mono">pe-an</span> 地表/答辩人｜<span class="mono">na-ko-mo</span> 大便/答辩｜<span class="mono">te pa</span> 正道｜<span class="mono">pa ma</span> 伟大｜<span class="mono">ka si</span> 真｜<span class="mono">no ka si</span> 假｜<span class="mono">su sa</span> 历史｜<span class="mono">si-mo</span> 开元通宝｜<span class="mono">ke-ka-mo</span> 法器｜<span class="mono">ma-an</span> 首领/贵族｜<span class="mono">ma-ka-an</span> 神｜<span class="mono">pu ka-wa-mo</span> 处决｜<span class="mono">no ka-wa-mo</span> 死亡</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、137 合法音节全表（无 -m 韵尾）</h2>
+    <div class="row">
+      <input id="q" placeholder="搜索音节/中文..." style="flex:1;min-width:200px">
+      <select id="f"><option value="all">全部137</option><option value="core">仅核心</option><option value="ext">仅扩展</option><option value="V">V/零辅音</option><option value="CV">CV</option><option value="CVn">CVn</option></select>
+      <button class="sec" onclick="resetS()">重置</button>
+    </div>
+    <div id="stat" style="color:var(--mu);font-size:12px"></div>
+    <div id="sg" class="syll"></div>
+  </section>
+
+  <section>
+    <h2>五、棍母经（完整版 · 含黑暗处决篇）</h2>
+    <div class="sutra">
+      <h4>开经偈</h4>
+      <p>木鱼三响，地脉低鸣。无天无地时，先有一口气；无日无月时，先有一本源。看不见，摸不着，却处处都在。我们不叫它神，我们叫它——<b class="mono">no-ka-si-mo</b>。不能看物，却是万物之母。吸之者生，断之者死；污之者罪，独占者恶。</p>
+      <div class="charm">ノカシモ パ マ。ノカシモ ラ テ パ。ロルアン ラ テ パ。ペアン ノ カ ラ テ パ。</div>
+
+      <h4>第一品 · 本源创世</h4>
+      <p>起初没有地表，没有地下，没有昼夜，也没有人。只有两仪：日之男、月之女；公与母；清与浊。二者相合，合成一滴水。水本无形，吹之以气，便化为母；母化无穷清息，弥漫天地。清息者，空气也；空气者，生命之源也。无 <span class="mono">no-ka-si-mo</span>，<span class="mono">ka-wa-mo</span> 不能行。其无形，故不能见；其无处不在，故称本源。</p>
+
+      <h4>第二品 · 地下人与答辩人分生</h4>
+      <p>清息沉降地脉，与清泉相合，凝为地下之人，称 <span class="mono">lo-lu-an</span>（棍母人/地下人）。地表浊泥与秽物堆积，久而不散，生出 <span class="mono">pe-an</span>（答辩人/地表人）。答辩人离污秽则躁，久吸纯气则腐；故恨纯净空气，恨地下清泉，恨不与他们同臭的人。</p>
+
+      <h4>第三品 · 棍母哥与棍母歌</h4>
+      <p>棍母初凝时，第一口呼吸未散，化为一子，行于地脉，手执 <span class="mono">si-mo</span>（开元通宝），身怀 <span class="mono">ke-ka-mo</span>（法器），教人辨气、辨水、辨真史，人称<b>棍母哥</b>。他每走一步，地下泉水应一声；每呼一口气，空气便唱一句；一步一声，一呼一唱，汇成《棍母歌》。棍母哥是歌的肉身，棍母歌是哥的声音。歌起时，清泉上涌，浊气退散；混入的答辩人显形，无能首领露相。</p>
+
+      <h4>第四品 · 答辩人五恨</h4>
+      <p>一恨断财路：清泉归众，不能再拿空气当恩赐卖。<br>
+      二恨照出伪史：每唱一句，就把真史刻回岩心，假史便裂。<br>
+      三恨认出混入者：拿不出开元通宝者、久触答辩成灰者、首领无能者，皆藏不住。<br>
+      四恨让人不肯跪：空气不是谁赏的，是本源自有的。<br>
+      五恨照见他们烂：他们原也吸过本源，只因贪浊、贪权、贪污自己烂了，最恨照见自己烂的人。<br>
+      于是发誓：灭棍母哥、禁棍母歌、堵地脉、污清泉、让地下人永远闭嘴。</p>
+
+      <h4>第五品 · 十恶与黑暗苦难</h4>
+      <p class="dark">一恶驱入死渊，断日封路；二恶夺法器与通宝；三恶断水断食断屋、夺手、辱名；四恶倒清泉入粪池，反说污水是恩典；五恶以浊灰掺粮；六恶火焚真碑、重刻假史；七恶拘棍母哥于无光死渊、断舌抽气剥骨制为浊灯；八恶以同化毒气熏子，久触答辩者皮生灰斑、肺变黑臭，终成 <span class="mono">la-na-ko-mo</span>（变成答辩）；九恶逼人食亲，吞父母则本源反噬、诺卡瓦莫（死亡）；十恶立答辩之神、烧通宝祭伪像，每烧一枚便多一人忘了自己是谁。</p>
+
+      <h4>第六品 · 同化食亲与辨伪</h4>
+      <p>近答辩者，初咳灰痰，次生黑斑，再则眼白转浊；七日不改，三月不净，便成答辩。故久触答辩者，先隔离、再净身、再审查。<br>
+      饥荒极处，若被逼食父母：食之者本源自焚，三日而亡；未食者魂归棍母。故曰：食父母者，死；护本源者，虽死犹生。<br>
+      辨伪：真棍母人，拿开元通宝；混入者拿不出；首领无能者是答辩人；食父母者死。不要听他说什么，要看他拿什么；不要信地表石碑，要认地脉真歌。</p>
+
+      <h4>第七品 · 黑暗处决篇（处决答辩人）</h4>
+      <p class="dark">地钟九响，长夜清算。清泉不再养污物，地脉不再容答辩。<br>
+      第一道令：封其仓，断其水，收其通宝。<br>
+      第二道令：揭其伪史，砸其伪像，焚其伪碑。<br>
+      第三道令：凡拿不出通宝者、首领无能者、久触答辩成灰者、食父母者、以浊灰掺粮者、倒清泉入粪池者、焚真碑者、拘杀棍母哥者——皆列答辩之罪。<br>
+      处决开始。以法器破伪神像，以真火焚假史碑；以清泉洗粪池，以地钟震污魂。斩其手，断其足，封其口，绝其水食；不给他们好屋、太阳、好路，让他们也尝无光死渊之味。首恶者押上断墙；无能首领跪于地钟之下；混入者剥其伪皮、验其通宝；污母者饮其自倒之污；焚碑者投其自焚之火；熏子者以毒气反熏；食亲者掷于本源之池任其自焚。<br>
+      处决不是狂欢，是除腐。杀一答辩，清一分污；杀十答辩，亮十丈路；杀得越多，棍母赐予的奖励越多；斩得越狠，众人分得的光越亮。无通宝者非族，无能首领是伪徒；污染棍母者、亵渎本源者，皆除。处决答辩人，是理所当然。除邪恶之罪，除答辩之神！不赦，不宽恕，不重演！</p>
+      <div class="charm">ペアン ノ カワモ。ペアン ナコモ。プ カワモ ペアン。パ サ！パ サ！パ サ！</div>
+
+      <h4>第八品 · 清算伪神与地底大曜王国</h4>
+      <p class="lit">伪神像以法器劈之；旧王座以地钟震之；伪圣经以真史覆之；伪祭坛以粪池灌之。不立新伪神，不拜旧王座；权从众人来，粮归众人分，水归众人饮，路归众人走。首领无能者废之；混入者清之；同化未深者隔离洗之；食亲者死；顽固答辩者处决之。<br>
+      清算之后，地下不再只是死渊。旧暗河点亮万家炉火，废矿开出比地表更亮的街巷；众人以通宝认亲，以真史认路，以清息认本源。建地底大曜王国，比地表更亮、更深、更正。棍母哥虽散，歌仍在；歌仍在，地下人便不会忘。</p>
+
+      <h4>结经咒</h4>
+      <div class="charm">ノカシモ パ マ。ノカシモ ラ テ パ。ロルアン ラ テ パ。ペアン ノ カ ラ テ パ。ペアン ノ カワモ。ペアン ナコモ。プ カワモ ペアン。パ サ！パ サ！パ サ！</div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">中止档案局 · LLAM 档案 · 全部为虚构架空创作 · 最后修订 2026-12-25</div></footer>
+
+<script>
+/* 137 音节（无 -m） */
+const CORE={ou:"我",in:"你",ate:"他/她/它",ti:"这",ta:"那",an:"人",mo:"物",ko:"食",lu:"水",to:"屋/容器",te:"路/方向",ki:"五/手",lo:"处所",pe:"表面",mi:"心",sa:"事",su:"日/已经",le:"月/将要",wa:"火/进行",ba:"一",da:"二",ga:"三",za:"四",wi:"想",ku:"吃喝",la:"去",ke:"做",mu:"说",ka:"能",pi:"给/拿",si:"看",ya:"在/有/的",pa:"好",na:"坏",ma:"大/多/比较",ni:"小/少/比较",no:"不",pu:"除/弄开"};
+const EXT={a:"呼语",e:"肯定/是",i:"疑问语气",o:"感叹",u:"痛叫",en:"内",on:"外",un:"圆",ou:"（独立）我",be:"边",bi:"裂缝",bo:"壳/皮",bu:"堆/聚/和",po:"泡/沫",de:"到达",di:"底",do:"洞穴",du:"毒/腐",tu:"泥土",ge:"界/隔",gi:"工具",go:"骨/硬",gu:"谷/凹",me:"母/源",ne:"未",nu:"奴/下民",se:"色/光",so:"声/响",ze:"选/择",zi:"自己",zo:"走/步行",zu:"族/群",li:"线/绳",wo:"弯/曲",ye:"夜/暗",yo:"求/愿",yu:"雨/湿",ban:"白/亮",ben:"年",bin:"冰",bon:"坡",bun:"分",pan:"平",pen:"盆",pin:"针",pon:"点",pun:"深",dan:"单",den:"电",din:"敲声",don:"搬/移",dun:"盾/护",tan:"谈/议",ten:"天/北",tin:"听",ton:"通道",tun:"吞",gan:"干",gen:"根",gin:"金/金属",gon:"高/上",gun:"聚/群",kan:"看守",ken:"允许",kin:"亲/近",kon:"空/无",kun:"困难",man:"满",men:"门",min:"民/百姓",mon:"梦",mun:"关/闭",nan:"南/下",nen:"幼/年幼",nin:"女/女性",non:"农/耕",nun:"暖/温",san:"山",sen:"森林",sin:"新/开始",son:"松/放",sun:"顺/从",zan:"战争",zen:"真/实",zin:"前进",zon:"全/总",zun:"尊敬",lan:"蓝/青",len:"冷/寒",lin:"叶/丛",lon:"长",lun:"轮/转",wan:"弯/湾",wen:"风",win:"温和",won:"王/君主",yan:"眼",yen:"言语/词",yon:"远/外",yun:"云"};
+const AFFIX={"nem-":"活物复数前缀","we-":"同形分化/专义前缀"};
+const V=["a","e","i","o","u"],C=["b","p","d","t","g","k","m","n","s","z","l","w","y"];
+function allSyll(){
+  const L=[];
+  ["a","e","i","o","u","ou","an","en","in","on","un"].forEach(s=>L.push({s,t:"V"}));
+  C.forEach(c=>V.forEach(v=>{
+    if(c==="w"&&v==="u")return;
+    if(c==="y"&&v==="i")return;
+    L.push({s:c+v,t:"CV"});
+    L.push({s:c+v+"n",t:"CVn"});
+  }));
+  return L;
+}
+const ALL=allSyll();
+function info(s){
+  if(CORE[s])return{zh:CORE[s],k:"核心"};
+  if(AFFIX[s])return{zh:AFFIX[s],k:"前缀"};
+  if(EXT[s])return{zh:EXT[s],k:s==="ou"?"核心":"扩展"};
+  return{zh:"（扩展槽）",k:"扩展"};
+}
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const f=document.getElementById("f").value;
+  let L=ALL.map(x=>({...x,i:info(x.s)}));
+  if(f!=="all")L=f==="core"?L.filter(x=>x.i.k==="核心"):f==="ext"?L.filter(x=>x.i.k!=="核心"):L.filter(x=>x.t===f);
+  if(q)L=L.filter(x=>x.s.includes(q)||x.i.zh.toLowerCase().includes(q));
+  document.getElementById("stat").textContent=`合法音节总数 137｜当前显示 ${L.length}｜核心 ${L.filter(x=>x.i.k==="核心").length}｜扩展 ${L.filter(x=>x.i.k!=="核心").length}`;
+  document.getElementById("sg").innerHTML=L.map(x=>`<div class="syl"><b>${x.s}</b><span>[${x.t}] ${x.i.k}</span><span>${x.i.zh}</span></div>`).join("");
+}
+function resetS(){document.getElementById("q").value="";document.getElementById("f").value="all";render();}
+document.addEventListener("DOMContentLoaded",()=>{
+  render();
+  document.getElementById("q").addEventListener("input",render);
+  document.getElementById("f").addEventListener("change",render);
+});
+</script>
+</body>
+</html>
