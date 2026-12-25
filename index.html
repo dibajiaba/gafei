@@ -1,64 +1,361 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中止食品有限公司 | 探索极致风味</title>
-    <style>
-        :root { --bg: #ffffff; --surface: #f9f9f9; --primary: #d90429; --text: #111111; --text-muted: #555555; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.8; }
-        
-        nav { position: fixed; width: 100%; top: 0; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid #eeeeee; }
-        .logo { font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; color: var(--text); }
-        .logo span { color: var(--primary); }
-        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 30px; font-size: 0.95rem; font-weight: 500; transition: 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中止档案局 · 中止食品 × LLAM 棍母语联合档案</title>
+<style>
+  :root{
+    --bg:#0b0c0e;
+    --panel:#12151a;
+    --panel2:#171b22;
+    --line:#2b323d;
+    --text:#e8ebf0;
+    --muted:#939ca8;
+    --warn:#f0b323;
+    --warn2:#ffd978;
+    --danger:#e05555;
+    --source:#d8b56a;
+    --source2:#ffe2a6;
+    --ok:#58c9a4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 420px at 82% -10%, rgba(216,181,106,.16), transparent 60%),
+      radial-gradient(700px 360px at 8% 8%, rgba(240,179,35,.08), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 42px),
+      var(--bg);
+    line-height:1.65;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; background: var(--surface); }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: 1px; line-height: 1.2; margin-bottom: 20px; color: var(--text); }
-        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 40px; }
-        .btn { padding: 16px 48px; border-radius: 50px; text-decoration: none; font-weight: 600; letter-spacing: 1px; transition: 0.3s; background: var(--text); color: #fff; }
-        .btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(217, 4, 41, 0.2); }
+  /* 顶栏 */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,12,14,.9);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(8px);
+  }
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px 0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:800;letter-spacing:.5px;
+  }
+  .brand-mark{
+    width:32px;height:32px;border:1px solid var(--warn);
+    display:grid;place-items:center;color:var(--warn2);
+    font-family:ui-monospace,Consolas,monospace;font-size:13px;
+    background:#18140a;border-radius:6px;
+  }
+  .brand small{
+    display:block;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:1px;
+  }
+  nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  nav a{
+    font-size:13px;color:var(--muted);
+    border:1px solid transparent;padding:6px 10px;border-radius:8px;
+  }
+  nav a:hover{border-color:var(--line);color:var(--text);background:var(--panel)}
+  nav a.active{color:var(--warn2);border-color:#5c4a20;background:#1d170b}
+  .date-badge{
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:11px;color:var(--warn2);
+    border:1px solid #5c4a20;background:#1d170b;
+    padding:4px 8px;border-radius:999px;white-space:nowrap;
+  }
 
-        .philosophy { padding: 120px 10%; text-align: center; background: var(--bg); }
-        .philosophy h2 { font-size: 2rem; margin-bottom: 30px; font-weight: 800; }
-        .philosophy p { color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.1rem; }
+  /* 警告条 */
+  .warning{
+    margin:16px 0;
+    border:1px solid #5b3a1a;
+    background:linear-gradient(90deg,rgba(240,179,35,.12),rgba(240,179,35,.03));
+    border-radius:10px;padding:10px 14px;
+    font-size:13px;color:#f3d79a;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .warning b{color:var(--warn2)}
+  .warning .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--danger);
+    margin-top:7px;flex:0 0 auto;box-shadow:0 0 10px var(--danger);
+  }
 
-        .warning-banner { background: #fff3f3; color: var(--primary); text-align: center; padding: 15px; font-weight: bold; border-top: 1px solid #ffcccc; border-bottom: 1px solid #ffcccc; letter-spacing: 1px; }
+  /* Hero */
+  .hero{
+    padding:38px 0 18px;
+    border-bottom:1px dashed var(--line);
+  }
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:2px;color:var(--source2);
+    border:1px solid #4d3e1e;background:#1a160d;padding:3px 10px;border-radius:999px;
+  }
+  .hero h1{
+    margin:14px 0 10px;font-size:clamp(30px,5vw,52px);
+    line-height:1.12;letter-spacing:1px;
+  }
+  .hero h1 .z{color:var(--warn2)}
+  .hero h1 .l{color:var(--source2)}
+  .hero p{max-width:900px;color:#c4ccd6;font-size:15px}
+  .hero .mono{font-family:ui-monospace,Consolas,monospace;color:var(--source2)}
 
-        footer { text-align: center; padding: 50px; color: #999; font-size: 0.9rem; border-top: 1px solid #eeeeee; background: var(--surface); }
-    </style>
+  /* 双主线 */
+  .lines{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;
+  }
+  @media(max-width:820px){.lines{grid-template-columns:1fr}}
+  .line-card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:20px;
+    position:relative;overflow:hidden;
+  }
+  .line-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(500px 180px at 100% 0, rgba(240,179,35,.1), transparent 60%);
+  }
+  .line-card.source::before{
+    background:radial-gradient(500px 180px at 100% 0, rgba(216,181,106,.16), transparent 60%);
+  }
+  .line-tag{
+    display:inline-block;font-size:11px;letter-spacing:1.5px;
+    padding:2px 9px;border-radius:999px;margin-bottom:10px;
+  }
+  .tag-z{background:#2a2212;color:var(--warn2);border:1px solid #5c4a20}
+  .tag-l{background:#1f1a0f;color:var(--source2);border:1px solid #4f4020}
+  .line-card h2{margin:0 0 8px;font-size:22px}
+  .line-card p{color:#b7c0cb;font-size:14px;margin:0 0 12px}
+  .line-card ul{margin:0 0 14px;padding-left:18px;color:#c8d0da;font-size:13px}
+  .line-card li{margin:4px 0}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;
+    border:1px solid #6b5425;background:#2a2212;color:var(--warn2);
+  }
+  .btn:hover{background:#392d16}
+  .btn.source{border-color:#594722;background:#241d0f;color:var(--source2)}
+  .btn.source:hover{background:#332813}
+  .btn.ghost{border-color:var(--line);background:#151920;color:var(--text)}
+
+  /* 统一宗旨 */
+  .creed{
+    border:1px solid var(--line);border-radius:14px;background:var(--panel);
+    padding:20px;margin:10px 0 24px;
+  }
+  .creed h3{margin:0 0 8px;color:var(--warn2);font-size:16px}
+  .creed p{margin:0;color:#bcc5d0;font-size:14px}
+  .creed code{
+    font-family:ui-monospace,Consolas,monospace;color:var(--source2);
+    background:#1a1710;padding:1px 5px;border-radius:5px;
+  }
+
+  /* 更新记录 */
+  .log{
+    border:1px solid var(--line);border-radius:14px;background:var(--panel);
+    padding:18px 20px;margin:24px 0;
+  }
+  .log h3{
+    margin:0 0 12px;color:var(--source2);font-size:16px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .log h3 .xmas{
+    font-size:11px;color:#ffd978;border:1px solid #5c4a20;
+    background:#1d170b;padding:2px 8px;border-radius:999px;
+    font-family:ui-monospace,Consolas,monospace;
+  }
+  .log-entry{
+    display:grid;grid-template-columns:120px 1fr;gap:12px;
+    padding:12px 0;border-top:1px dashed var(--line);
+  }
+  .log-entry:first-of-type{border-top:none;padding-top:0}
+  .log-date{
+    font-family:ui-monospace,Consolas,monospace;
+    color:var(--warn2);font-size:12.5px;
+  }
+  .log-body{color:#c4ccd6;font-size:13.5px}
+  .log-body ul{margin:6px 0 0;padding-left:18px;color:#bcc5d0}
+  .log-body li{margin:3px 0}
+  @media(max-width:640px){
+    .log-entry{grid-template-columns:1fr;gap:4px}
+  }
+
+  /* 档案索引 */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;
+    margin:10px 0 28px;
+  }
+  .idx{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .idx .no{
+    font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--muted);
+  }
+  .idx h4{margin:0;font-size:15px}
+  .idx p{margin:0;color:var(--muted);font-size:12.5px}
+  .idx a{margin-top:6px;font-size:12.5px;color:var(--warn2)}
+
+  .mono-note{
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--source2);
+    background:#17130b;border:1px dashed #4f4020;border-radius:9px;padding:10px 12px;
+    margin:14px 0;
+  }
+
+  footer{
+    border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;
+    color:var(--muted);font-size:12.5px;
+  }
+</style>
 </head>
 <body>
-    <nav>
-        <div class="logo">中止食品 <span>ZHONGZHI</span></div>
-        <div class="nav-links">
-            <a href="index.html">首页</a>
-            <a href="products.html">产品库</a>
-            <a href="about.html">关于我们</a>
-            <a href="discuss.html">讨论区</a>
-        </div>
-    </nav>
 
-    <header class="hero">
-        <h1>探索人类味觉的<br>最后一片荒原</h1>
-        <p>自 2022 年创立以来，中止食品始终致力于打破常规。我们在深渊边缘采集原料，为您带来跨越现实边界的猎奇体验。</p>
-        <a href="products.html" class="btn">进入深渊：嘎飞系列</a>
-    </header>
-
-    <div class="warning-banner">
-        ⚠️ 严正声明：本网站产品皆为虚构，现实中绝对不可食用。若因好奇尝试，本公司概不负责。
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">ZA</div>
+      <div>
+        中止档案局
+        <small>ZHONGZHI ARCHIVE × LLAM</small>
+      </div>
     </div>
+    <nav>
+      <a class="active" href="index.html">首页</a>
+      <a href="products.html">中止食品</a>
+      <a href="llam.html">LLAM 档案</a>
+      <a href="learningllam.html">学习 LLAM</a>
+      <a href="about.html">关于档案</a>
+      <span class="date-badge">更新 2026-12-25</span>
+    </nav>
+  </div>
+</div>
 
-    <section class="philosophy">
-        <h2>我们的理念</h2>
-        <p>在浮躁的现代生活中，我们坚持最原始的粗粝工艺。每一份“嘎飞”产品的封存，都是一次对常识的挑衅。当您撕开包装的瞬间，请做好直面未知风味的心理准备。</p>
-    </section>
+<main class="wrap">
 
-    <footer>
-        &copy; 2022 - 2026 中止食品有限公司. 保留所有权利。<br>
-        产品研发：Dibajiaba | 首席股东：烟火夏天
-    </footer>
+  <div class="warning">
+    <span class="dot"></span>
+    <div>
+      <b>虚构警示：</b>本站“中止食品 / 嘎飞系列”全部为荒诞虚构猎奇设定，现实中绝不可食用、不可模仿。
+      “LLAM / 棍母语”为架空语言与世界观档案，核心本源词为 <span class="mono-note" style="display:inline;padding:1px 6px;margin:0">no-ka-si-mo</span>；不采用任何拼音注音。
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="kicker">DUAL ARCHIVE · 味觉荒原 × 本源之语 · 2026.12.25</span>
+    <h1><span class="z">中止食品</span> × <span class="l">LLAM 棍母语</span><br>联合档案站</h1>
+    <p>
+      这里不再只做一种东西。一个部门仍在深渊边缘采集猎奇味觉，另一个部门则封存地下人与本源之语的全部记录：
+      <span class="mono">lo-lu-an mu</span>（LLAM，棍母语），
+      <span class="mono">no-ka-si-mo</span>（不能看物＝空气／生命本源）。
+      从北南分裂、东边十六国、西边答辩死亡本源，到道理国与神圣棍母帝国——全部归入同一套档案体系。
+    </p>
+  </section>
+
+  <section class="lines">
+    <article class="line-card">
+      <span class="line-tag tag-z">Z SERIES · 中止食品</span>
+      <h2>味觉荒原与嘎飞系列</h2>
+      <p>工业级压缩能量砖、烟火夏天果粒橙、经典原味冲调粉、浓郁小片片改进版——以医疗/工业警告口吻包装的虚构猎奇食品线。</p>
+      <ul>
+        <li>产品库与食用后果档案</li>
+        <li>创始人 Dibajiaba 封箱记录</li>
+        <li>股东烟火夏天分红守则</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="products.html">进入中止食品产品库</a>
+        <a class="btn ghost" href="about.html">查看档案人员</a>
+      </div>
+    </article>
+
+    <article class="line-card source">
+      <span class="line-tag tag-l">LLAM · lo-lu-an mu</span>
+      <h2>棍母语与本源档案</h2>
+      <p>单音节语素、前置修饰、零系词、137 个合法音节、40+ 核心词根。本源词 <span class="mono">no-ka-si-mo</span> 不写拼音，只以构词本义存在：不能看物 → 空气／生命本源／棍母。</p>
+      <ul>
+        <li>南北朝分裂 → 东十六国 / 西答辩死亡本源</li>
+        <li>南北停战合一 → 道理国分立 → 神圣棍母帝国</li>
+        <li>棍母经、处决答辩人宣言、南北朝悲欢歌</li>
+      </ul>
+      <div class="btns">
+        <a class="btn source" href="llam.html">进入 LLAM 档案</a>
+        <a class="btn ghost" href="learningllam.html">学习 LLAM</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="creed">
+    <h3>本站宗旨</h3>
+    <p>
+      不只做中止食品，也完整保存棍母语（LLAM）的语音、词根、语法与历史。所有棍母相关概念一律使用语言本体词
+      <code>no-ka-si-mo</code>、<code>lo-lu-an</code>、<code>pe-an</code> 等，不添加任何拼音注音。
+      原讨论区已关闭，不再设留言、病历提交或用户发言入口；症状与历史只作为静态虚构档案展示。
+    </p>
+  </section>
+
+  <section class="log">
+    <h3>档案更新记录 <span class="xmas">MERRY CHRISTMAS · 2026.12.25</span></h3>
+    <div class="log-entry">
+      <div class="log-date">2026-12-25</div>
+      <div class="log-body">
+        <b>圣诞节更新 · 双主线联合档案重构</b>
+        <ul>
+          <li>首页重构为「中止食品 × LLAM 棍母语」联合档案站。</li>
+          <li>移除原讨论区入口，关闭留言、病历提交与用户发言功能。</li>
+          <li>新增 <code>llam.html</code>（LLAM 档案）与 <code>learningllam.html</code>（学习 LLAM）入口。</li>
+          <li>取消 <code>-m</code> 韵尾后，合法音节更新为 137 个（V 11 + CV 63 + CVn 63）。</li>
+          <li>棍母相关概念统一采用本源构词 <code>no-ka-si-mo</code> / <code>lo-lu-an mu</code>，不使用拼音注音。</li>
+          <li>归档南北朝、东边十六国、西边答辩死亡本源、道理国、神圣棍母帝国历史线。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="mono-note">
+    LLAM = <b>lo-lu-an mu</b>（棍母人的语言）｜本源词 = <b>no-ka-si-mo</b>（不能看物）｜合法音节：137｜讨论区：已关闭｜最后修订：2026-12-25（圣诞节）
+  </div>
+
+  <section class="grid">
+    <div class="idx">
+      <span class="no">INDEX-01</span>
+      <h4>中止食品产品库</h4>
+      <p>嘎飞系列虚构产品说明、警示与荒诞后果记录。</p>
+      <a href="products.html">打开 products.html →</a>
+    </div>
+    <div class="idx">
+      <span class="no">INDEX-02</span>
+      <h4>LLAM 语言档案</h4>
+      <p>棍母语总览：音系、词根、历史、经文与歌曲索引。</p>
+      <a href="llam.html">打开 llam.html →</a>
+    </div>
+    <div class="idx">
+      <span class="no">INDEX-03</span>
+      <h4>学习 LLAM</h4>
+      <p>零基础教程、词根表、语法十条、翻译器与纸质排版。</p>
+      <a href="learningllam.html">打开 learningllam.html →</a>
+    </div>
+    <div class="idx">
+      <span class="no">INDEX-04</span>
+      <h4>关于档案</h4>
+      <p>Dibajiaba、烟火夏天与联合档案说明。</p>
+      <a href="about.html">打开 about.html →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    中止档案局 · 中止食品 × LLAM 联合档案 · 全部内容为虚构创作 · 现实不可食用、不可模仿<br>
+    本源词 no-ka-si-mo · 语言代号 LLAM (lo-lu-an mu) · 不使用拼音注音 · 原讨论区已关闭<br>
+    最后修订：2026年12月25日（圣诞节）
+  </div>
+</footer>
+
 </body>
 </html>
