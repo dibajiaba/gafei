@@ -3,41 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>LLAM 档案 · 棍母语 lo-lu-an mu</title>
+<title>LLAM 详细档案 · 棍母语 lo-lu-an mu</title>
 <style>
-:root{--bg:#0c0d10;--panel:#14171d;--line:#2a303a;--tx:#e8ebf0;--mu:#95a0ad;--gd:#e5c07b;--rd:#e06c75}
+:root{--bg:#0f1114;--panel:#161a20;--line:#2b323c;--tx:#e7ebf0;--mu:#95a0ad;--gd:#e5c07b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.75}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-.topbar{position:sticky;top:0;z-index:10;background:rgba(12,13,16,.94);border-bottom:1px solid var(--line)}
-.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.topbar{background:#101317;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
 nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
 nav a:hover,nav a.active{color:var(--gd)}
-main{padding:26px 0 60px}
-h1{font-size:clamp(28px,4vw,42px);margin:8px 0;color:var(--gd)}
-h2{color:var(--gd);font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-h3{color:#dfe6ef;font-size:17px;margin:18px 0 6px}
+main{padding:28px 0 70px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 6px;color:var(--gd)}
+h2{font-size:21px;color:var(--gd);margin:0;padding:12px 0}
+p{margin:8px 0}
 .mono{font-family:ui-monospace,Consolas,monospace;color:var(--gd)}
 .note{color:var(--mu);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{color:var(--gd);background:#11151b}
-.root-table{column-count:4;column-gap:0;border:1px solid var(--line);background:var(--panel)}
-.root-item{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-bottom:1px solid var(--line);break-inside:avoid;font-size:12.5px}
-.root-item b{color:var(--gd);font-family:monospace}
-.sutra{background:var(--panel);border:1px solid var(--line);padding:16px;margin:12px 0}
-.sutra .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px dashed var(--line);padding:12px 0}
-.sutra .pair:last-child{border-bottom:none}
-.sutra .src{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#e5c07b;white-space:pre-wrap}
-.sutra .zh{color:#d7dde6;font-size:14px;white-space:pre-wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
+
+/* 折叠面板 */
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:16px 0;overflow:hidden}
+details summary{
+  cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--gd);
+  font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:#141920;border-bottom:1px solid transparent;
+}
+details[open] summary{border-bottom-color:var(--line)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"展开 +";font-size:12px;font-weight:400;color:var(--mu)}
+details[open] summary::after{content:"收起 −"}
+details .inner{padding:16px}
+
+/* 词根表：等宽网格，每行仅 音节｜中文意思 */
+.roots-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.root-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 11px;
+  background:#12161c;
+  border:1px solid var(--line);
+  border-radius:6px;
+  font-size:13.5px;
+  line-height:1.4;
+  min-height:36px;
+}
+.root-row b{
+  font-family:ui-monospace,Consolas,monospace;
+  color:var(--gd);
+  font-weight:600;
+  white-space:nowrap;
+}
+.root-row span{
+  color:#d7dde6;
+  text-align:right;
+}
+
+/* 历史段落 */
+.hist p{margin:10px 0;color:#d7dde6}
+.hist .lat{
+  font-family:ui-monospace,Consolas,monospace;color:#ead2a0;background:#11151b;
+  border-left:3px solid #8c6d2f;padding:8px 12px;margin:10px 0;white-space:pre-wrap;font-size:13px;
+}
+.hist b{color:#f0d9a8}
+.hist h3{font-size:16px;color:var(--gd);margin:20px 0 6px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+
+/* 经文对照 */
+.pair{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.pair:last-child{border-bottom:none}
+.src{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#e8d3a3;white-space:pre-wrap}
+.zh{font-size:14px;color:#d6dde6;white-space:pre-wrap}
 .dark{color:#f08a8a}
-@media(max-width:800px){.sutra .pair{grid-template-columns:1fr}.root-table{column-count:2}}
-@media(max-width:520px){.root-table{column-count:1}}
+@media(max-width:820px){.pair{grid-template-columns:1fr;gap:8px}}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font-size:12.5px}
 </style>
 </head>
 <body>
+
 <div class="topbar"><div class="wrap tb">
   <b>中止档案局</b>
   <nav>
@@ -50,29 +99,117 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
 </div></div>
 
 <main class="wrap">
-  <h1>LLAM · 棍母语档案</h1>
+  <h1>LLAM · 棍母语详细档案</h1>
   <p class="mono">LLAM = lo-lu-an mu（地下人 / 棍母人的语言）</p>
-  <p>本源词：<span class="mono">no-ka-si-mo</span> = no（不）+ ka（能）+ si（看）+ mo（物）= 不能看物 = 空气 / 生命本源 / 棍母。本页全部使用拉丁转写，暂不收录密文；不使用拼音注音。</p>
-  <p class="note">音系：元音 a e i o u + 独立 ou；辅音 b p d t g k m n s z l w y；韵尾只 -n，取消 -m 韵尾；只有前缀 nem- 例外保留。合法音节 137：V/零辅音 11 + CV 63 + CVn 63。b/p、d/t、g/k 按汉语拼音式不送气/送气区分。</p>
+  <p>本源词：<span class="mono">no-ka-si-mo</span> = no（不）+ ka（能）+ si（看）+ mo（物）= 不能看物 = 空气 / 生命本源 / 棍母。</p>
+  <p class="note">本页只做详细档案；教程与练习见「学习 LLAM」。全部拉丁转写，不使用拼音。取消 -m 韵尾，仅保留前缀 nem-。</p>
 
-  <h2>一、全部词根表（音节｜中文意思）</h2>
-  <p class="note">按字母排序；不含任何 -m 韵尾音节，只保留前缀 nem-。表格只给音节和中文意思。</p>
-  <div class="root-table" id="rootTable"></div>
+  <details open>
+    <summary>一、音系档案</summary>
+    <div class="inner">
+      <p><b>元音：</b><span class="mono">a e i o u</span>；独立音节：<span class="mono">ou</span>。</p>
+      <p><b>辅音：</b><span class="mono">b p d t g k m n s z l w y</span>。</p>
+      <p><b>韵尾：</b>只允许 <span class="mono">-n</span>；取消所有 <span class="mono">-m</span> 韵尾，仅前缀 <span class="mono">nem-</span> 保留。</p>
+      <p><b>禁则：</b>无 <span class="mono">wu/wun</span>，无 <span class="mono">yi/yin</span>；<span class="mono">ou</span> 独立不拆。</p>
+      <p><b>送气：</b><span class="mono">b/p、d/t、g/k</span> 按汉语拼音式不送气/送气区分。</p>
+      <p><b>合法音节：</b>137 个 = V/零辅音 11 + CV 63 + CVn 63。无声调、无复辅音，一字一音。</p>
+    </div>
+  </details>
 
-  <h2>二、南北历史</h2>
-  <p><b>分裂：</b>棍母国因两人小摩擦越闹越大，最终分裂为<b>北棍母国</b>（ten no-ka-si-mo ma）与<b>南棍母国</b>（nan no-ka-si-mo ma），互相攻伐。</p>
-  <p><b>外患：</b>东边十六国（su te ki ki ba ma）趁机入侵；西边出现邪恶的答辩死亡本源（le te pe-an no ka-wa-mo-lo），污染水、生命与本源的清息，答辩人与外敌合流做坏。</p>
-  <p><b>觉醒合一：</b>南北看见太阳消失、本源被污，醒悟同根同源（ba gen）、同属 no-ka-si-mo，含泪停战、合并力量，共同除答辩、逐外敌。</p>
-  <p><b>道理国：</b>战后南棍母国因边界与立场特殊，另立新国，名<b>道理国</b>（te pa ma，正道之国）。道理国与棍母国同宗同源，国民说话能互通、能听懂；两国都极度厌恶答辩。</p>
-  <p><b>统一：</b>漫长分离后两国和好，最终统一为<b>神圣棍母帝国</b>（ma-ka-an no-ka-si-mo ma-an to），既信奉棍母（wi no-ka-si-mo），又讲道理、走正道（ke te pa）。</p>
-  <p class="mono">南北验证：北＝北棍母国；南＝南棍母国→战后道理国。</p>
+  <details>
+    <summary>二、全部词根表（音节｜中文意思）</summary>
+    <div class="inner">
+      <p class="note">已删除所有 -m 韵尾音节，整合前缀 nem-；仅保留音节与中文意思两列。</p>
+      <div class="roots-grid" id="roots"></div>
+    </div>
+  </details>
 
-  <h2>三、棍母经（拉丁原文 + 中文翻译）</h2>
-  <div class="sutra">
+  <details open>
+    <summary>三、棍母国完整历史（分裂 · 外患 · 道理国 · 神圣棍母帝国）</summary>
+    <div class="inner hist">
 
-    <h3>开经偈</h3>
-    <div class="pair">
-      <div class="src">mu ki ga so. lo-lu te so.
+      <h3>1. 起源与同根</h3>
+      <p>棍母国本为一体，居于 <span class="mono">no-ka-si-mo</span>（不能看物＝空气／生命本源）之下，人称 <span class="mono">lo-lu-an</span>（地下人／棍母人）。国人以 <span class="mono">te pa</span>（正道）为路，以 <span class="mono">si-mo</span>（开元通宝）认亲，以 <span class="mono">ke-ka-mo</span>（法器）护本源。</p>
+      <div class="lat">su-su, no-ka-si-mo ma ya ba gen.
+lo-lu-an ya no-ka-si-mo, la te pa, pi si-mo, ya ke-ka-mo.</div>
+
+      <h3>2. 小摩擦与分裂</h3>
+      <p>起初只是两人之间的一点 <span class="mono">ni na sa</span>（小坏事/小摩擦）。<span class="mono">mu ma</span>（越说越大），<span class="mono">sa ma</span>（事情变大），<span class="mono">pu ba ma</span>（分裂一国）。北边立 <b>北棍母国</b>（<span class="mono">ten no-ka-si-mo ma</span>），南边立 <b>南棍母国</b>（<span class="mono">nan no-ka-si-mo ma</span>）。同根的两人，自此各守一边，开始互相攻伐。</p>
+      <div class="lat">su-su, da an ya ni na sa.
+mu ma, sa ma, pu ba ma.
+ten no-ka-si-mo ma, nan no-ka-si-mo ma.
+ba gen ya da an, ke zan la ba.</div>
+
+      <h3>3. 南北互伐与民生凋敝</h3>
+      <p>两国打仗，越打越苦。<span class="mono">zan la zan</span>（战来战去），<span class="mono">pu la pu</span>（互相攻伐）。<span class="mono">yan lu la lu</span>（泪流如水），<span class="mono">tu la na</span>（土变坏）。路不通（<span class="mono">te la no la</span>），生命不能行（<span class="mono">ka-wa-mo no ka wa</span>）。两边都说：从前是小坏，如今成大坏（<span class="mono">na sa su-su, ti na sa ma</span>）。分开太久，两国听不进（<span class="mono">pu ma su, da ma no tin</span>）。</p>
+      <div class="lat">da ma ke zan, da ma ke no.
+yan lu la lu, tu la na.
+te la no la, ka-wa-mo no ka wa.
+da an mu: na sa su-su, ti na sa ma.
+pu ma su, da ma no tin.</div>
+
+      <h3>4. 东边十六国入侵</h3>
+      <p>战事正烈，东边十六国（<span class="mono">su te ki ki ki ba ma</span>，即 5+5+5+1=16 国）趁乱进攻棍母国。外敌来势凶猛，<span class="mono">ke la on an</span>（外敌来了）。</p>
+      <div class="lat">su te ki ki ki ba ma, ke la on an.
+on an la, ke zan no-ka-si-mo ma.</div>
+
+      <h3>5. 西边答辩死亡本源侵蚀</h3>
+      <p>西边又出现邪恶的 <b>答辩死亡本源</b>（<span class="mono">le te pe-an no ka-wa-mo-lo</span>）。答辩人（<span class="mono">pe-an</span>）污染水（<span class="mono">ke na lu</span>），污染生命（<span class="mono">ke na ka-wa-mo</span>）；大便（<span class="mono">na-ko-mo</span>）做坏水与本源。好太阳看不见（<span class="mono">su pa no ka si</span>），棍母被污染（<span class="mono">no-ka-si-mo pi ke na</span>）。外敌来了，答辩人与外敌合流做坏（<span class="mono">on an la, pe-an bu na-ko-mo ke na</span>）。</p>
+      <div class="lat">le te pe-an no ka-wa-mo-lo.
+na-ko-mo ke na lu, ke na ka-wa-mo.
+su pa no ka si, no-ka-si-mo pi ke na.
+on an la, pe-an bu na-ko-mo ke na.</div>
+
+      <h3>6. 觉醒、含泪停战与合并</h3>
+      <p>南北棍母国看见太阳不见了（<span class="mono">ten nan no-ka-si-mo ma, si su pa no ka si</span>），终于醒悟：<span class="mono">ba gen</span>（同根），<span class="mono">ba no-ka-si-mo</span>（同棍母）。两位首领说：不打了！（<span class="mono">mu: da an no zan!</span>）合一（<span class="mono">ke ba</span>），聚人（<span class="mono">bu ba an</span>）。眼泪流（<span class="mono">yan lu lu</span>），止战（<span class="mono">ke zan pu</span>），同心同根（<span class="mono">wi lu ba gen</span>）。正道与棍母（<span class="mono">te pa ya no-ka-si-mo</span>），除答辩（<span class="mono">pu pe-an</span>），除恶（<span class="mono">pu na ke</span>）；逐外敌（<span class="mono">pu zan on an</span>），向太阳（<span class="mono">la su pa</span>）。</p>
+      <div class="lat">ten nan no-ka-si-mo ma, si su pa no ka si.
+wi ka si: ba gen, ba no-ka-si-mo.
+mu: da an no zan! ke ba, bu ba an!
+yan lu lu, ke zan pu, wi lu ba gen.
+te pa ya no-ka-si-mo, pu pe-an, pu na ke.
+pu zan on an, la su pa!</div>
+
+      <h3>7. 共同抗敌与战后</h3>
+      <p>南北合一后，共同除答辩（<span class="mono">pu pe-an</span>），逐外敌（<span class="mono">pu zan on an</span>），除大便（<span class="mono">pu na-ko-mo</span>）。战后外敌除、答辩清，太阳重现（<span class="mono">su pa</span>）。</p>
+      <div class="lat">su pu zan, on an pu, na-ko-mo pu.
+su pa ya no-ka-si-mo, ka-wa-mo bu.</div>
+
+      <h3>8. 道理国立国</h3>
+      <p>战后，南棍母国因边界与立场特殊（<span class="mono">nan no-ka-si-mo ma ya be sa</span>），另立新国，名 <b>道理国</b>（<span class="mono">te pa ma</span>，正道之国）。建新国（<span class="mono">ke sin ma</span>），讲正道（<span class="mono">mu te pa ma</span>）。道理国与棍母国同宗同源（<span class="mono">te pa ma ya no-ka-si-mo ma ba gen</span>），两国人说话能通、能听懂（<span class="mono">da ma min mu ka si, ka tin</span>）。道理国民恨答辩（<span class="mono">te pa ma min wi na pe-an</span>），不喜大便（<span class="mono">no wi na-ko-mo</span>），不喜恶（<span class="mono">no wi na ke</span>）。棍母国民也念同根（<span class="mono">no-ka-si-mo ma min wi pa ba gen</span>）。</p>
+      <div class="lat">nan no-ka-si-mo ma ya be sa.
+ke sin ma, mu te pa ma.
+te pa ma ya no-ka-si-mo ma ba gen.
+da ma min mu ka si, ka tin.
+te pa ma min wi na pe-an, no wi na-ko-mo, no wi na ke.</div>
+
+      <h3>9. 漫长分离与思念</h3>
+      <p>时间流逝，月月年年（<span class="mono">su ma la, le ma la</span>）。两国隔界（<span class="mono">da ma ge be</span>），生命相连（<span class="mono">ka-wa-mo bu</span>）。道理国民说：从前同根（<span class="mono">te pa ma min mu: su-su ba gen</span>）；棍母国民说：共好太阳（<span class="mono">no-ka-si-mo ma min mu: su pa bu</span>）。眼泪和好（<span class="mono">yan lu ke pa</span>），岁月和好（<span class="mono">le mu te pa ke pa</span>）；无隔界，不分，做一国（<span class="mono">no ge be, no pu, ke ba ma</span>）。</p>
+      <div class="lat">su ma la, le ma la.
+da ma ge be, ka-wa-mo bu.
+te pa ma min mu: su-su ba gen.
+no-ka-si-mo ma min mu: su pa bu.
+yan lu ke pa, le mu te pa ke pa.
+no ge be, no pu, ke ba ma!</div>
+
+      <h3>10. 神圣棍母帝国统一</h3>
+      <p>最终统一为 <b>神圣棍母帝国</b>（<span class="mono">ma-ka-an no-ka-si-mo ma-an to</span>）。帝国既信奉棍母（<span class="mono">wi no-ka-si-mo</span>），又讲道理走正道（<span class="mono">ke te pa</span>），完成本源信仰与道理国理性的合流。从前苦难流，不再无生命（<span class="mono">su-su na sa la, no la no ka-wa-mo</span>）；两人不战，同根不分（<span class="mono">da an no zan la, ba gen no ba</span>）。民走正道（<span class="mono">min la te pa</span>），生命在棍母中（<span class="mono">ka-wa-mo ya no-ka-si-mo</span>），好太阳与好水在民中（<span class="mono">su pa ya min, lu pa ya min</span>）。</p>
+      <div class="lat">ti ma, ma-ka-an no-ka-si-mo ma-an to.
+su-su na sa la, no la no ka-wa-mo.
+da an no zan la, ba gen no ba.
+wi no-ka-si-mo, ke te pa, su ka si.
+min la te pa, ka-wa-mo ya no-ka-si-mo.
+su pa ya min, lu pa ya min.
+no-ka-si-mo pa ma! te pa pa ma!</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>四、棍母经（拉丁原文＋中文翻译 · 含黑暗处决篇）</summary>
+    <div class="inner">
+
+      <h3>开经偈</h3>
+      <div class="pair">
+        <div class="src">mu ki ga so. lo-lu te so.
 no su no lo, ba no-ka-si-mo.
 no su no le, ba no-ka-si-mo-lo.
 no si, no we-pi, ya ma lo.
@@ -85,7 +222,7 @@ no-ka-si-mo pa ma.
 no-ka-si-mo la te pa.
 lo-lu-an la te pa.
 pe-an no ka la te pa.</div>
-      <div class="zh">木鱼三响，地脉低鸣。
+        <div class="zh">木鱼三响，地脉低鸣。
 无天无地时，先有一口气；
 无日无月时，先有一本源。
 看不见，摸不着，却处处都在。
@@ -97,11 +234,11 @@ pe-an no ka la te pa.</div>
 棍母走正道。
 棍母人走正道。
 答辩人不能走正道。</div>
-    </div>
+      </div>
 
-    <h3>第一品 · 本源创世</h3>
-    <div class="pair">
-      <div class="src">su-su no pe, no lo-lu, no su le, no an.
+      <h3>第一品 · 本源创世</h3>
+      <div class="pair">
+        <div class="src">su-su no pe, no lo-lu, no su le, no an.
 ya su an, le an; ba an, ba an; pa, na.
 ke da lu.
 lu no mo, ku no-ka-si-mo ke no-ka-si-mo;
@@ -112,7 +249,7 @@ ku ka wa, no ku no ka wa.
 no ka si, ma lo ya, mu no-ka-si-mo.
 no-ka-si-mo pa ma.
 no-ka-si-mo la te pa.</div>
-      <div class="zh">起初没有地表，没有地下，没有昼夜，也没有人。
+        <div class="zh">起初没有地表，没有地下，没有昼夜，也没有人。
 只有两仪：日之男、月之女；公与母；清与浊。
 二者相合，合成一滴水。
 水本无形，吹之以气，便化为母；母化无穷清息，弥漫天地。
@@ -122,11 +259,11 @@ no-ka-si-mo la te pa.</div>
 其无形，故不能见；其无处不在，故称棍母。
 棍母伟大。
 棍母走正道。</div>
-    </div>
+      </div>
 
-    <h3>第二品 · 地下人与答辩人分生</h3>
-    <div class="pair">
-      <div class="src">no-ka-si-mo la lo lu, ke lu pa, ke lo-lu-an.
+      <h3>第二品 · 地下人与答辩人分生</h3>
+      <div class="pair">
+        <div class="src">no-ka-si-mo la lo lu, ke lu pa, ke lo-lu-an.
 lo-lu-an ku pa no-ka-si-mo, ku pa lu, ya ka-wa-mo-lo, mu lo-lu-an.
 pe lo na mo ma su, no pu, ke no pe-an.
 nemate ya pe, ke na mo, pu na mo, mu pe-an.
@@ -139,7 +276,7 @@ no-ka-si-mo pa ma.
 no-ka-si-mo la te pa.
 lo-lu-an la te pa.
 pe-an no ka la te pa.</div>
-      <div class="zh">棍母清息沉降地脉，与清泉相合，凝为地下之人，称 lo-lu-an（棍母人/地下人）。
+        <div class="zh">棍母清息沉降地脉，与清泉相合，凝为地下之人，称 lo-lu-an（棍母人/地下人）。
 地表浊泥与秽物堆积，久而不散，生出 pe-an（答辩人/地表人）。
 答辩人离污秽则躁，久吸纯气则腐；
 故他们恨纯净空气，恨地下清泉，恨不与他们同臭的人。
@@ -149,11 +286,11 @@ pe-an no ka la te pa.</div>
 棍母走正道。
 棍母人走正道。
 答辩人不能走正道。</div>
-    </div>
+      </div>
 
-    <h3>第三品 · 棍母哥与棍母歌</h3>
-    <div class="pair">
-      <div class="src">no-ka-si-mo su-su, ba ku no-ka-si-mo no pu, ke ba an, la lo lu.
+      <h3>第三品 · 棍母哥与棍母歌</h3>
+      <div class="pair">
+        <div class="src">no-ka-si-mo su-su, ba ku no-ka-si-mo no pu, ke ba an, la lo lu.
 ate pi si-mo, ya ke-ka-mo, ke mu an si no-ka-si-mo, si lu, si su sa ka si.
 an mu ate no-ka-si-mo an.
 ate no ma-ka-an, no ma-an, ti ba ku no-ka-si-mo an.
@@ -167,7 +304,7 @@ no-ka-si-mo mu la, lo-lu-an wi no ya no na an.
 pi si-mo an ya lo-lu-an;
 ma-an no ka an ya pe-an.
 no-ka-si-mo pa ma.</div>
-      <div class="zh">棍母初凝时，第一口呼吸未散，化为一子，行于地脉，手执 si-mo（开元通宝），身怀 ke-ka-mo（法器），教人辨气、辨水、辨真史，人称棍母哥。
+        <div class="zh">棍母初凝时，第一口呼吸未散，化为一子，行于地脉，手执 si-mo（开元通宝），身怀 ke-ka-mo（法器），教人辨气、辨水、辨真史，人称棍母哥。
 他每走一步，地下泉水应一声；
 每呼一口气，空气便唱一句；
 一步一声，一呼一唱，汇成棍母歌。
@@ -179,11 +316,11 @@ no-ka-si-mo pa ma.</div>
 棍母走正道。棍母人走正道。
 拿开元通宝者，是棍母人；首领无能者，是答辩人。
 棍母伟大。</div>
-    </div>
+      </div>
 
-    <h3>第四品 · 答辩人五恨</h3>
-    <div class="pair">
-      <div class="src">ba wi na: ate pu pe lo, ke na no-ka-si-mo, pi lu pi ko ka wa;
+      <h3>第四品 · 答辩人五恨</h3>
+      <div class="pair">
+        <div class="src">ba wi na: ate pu pe lo, ke na no-ka-si-mo, pi lu pi ko ka wa;
 mu la, lu pa ya nem-an, na no-ka-si-mo no ka pu, no ka pi no-ka-si-mo pa pi.
 
 da wi na: ate si no ka si su sa.
@@ -204,7 +341,7 @@ pu no-ka-si-mo an, no pu no-ka-si-mo mu, pu lo lu, ke na lu pa, ke lo-lu-an no m
 no-ka-si-mo pa ma.
 lo-lu-an la te pa.
 pe-an no ka la te pa.</div>
-      <div class="zh">第一恨：断财路。答辩人靠垄断地表、污染空气、夺水夺粮而活；棍母歌一响，清泉归众，浊气难藏，不能再拿空气当恩赐卖。
+        <div class="zh">第一恨：断财路。答辩人靠垄断地表、污染空气、夺水夺粮而活；棍母歌一响，清泉归众，浊气难藏，不能再拿空气当恩赐卖。
 第二恨：照出伪史。他们改写石碑，把棍母说成他们造的，把地下人污成脏物；棍母哥每唱一句，真史刻回岩心，假史便裂。
 第三恨：认出混入者。拿不出开元通宝者、久触答辩成灰者、首领无能者，在歌前藏不住。
 第四恨：让人不肯跪。棍母哥说：空气不是谁赏的，是本源自有的；地下人不再跪答辩之神，不再吃残渣。
@@ -213,11 +350,11 @@ pe-an no ka la te pa.</div>
 棍母伟大。
 棍母人走正道。
 答辩人不能走正道。</div>
-    </div>
+      </div>
 
-    <h3>第五品 · 十恶与黑暗苦难</h3>
-    <div class="pair">
-      <div class="src">ba na: pu la lo-lu-an lo no su.
+      <h3>第五品 · 十恶与黑暗苦难</h3>
+      <div class="pair">
+        <div class="src">ba na: pu la lo-lu-an lo no su.
 da na: pi ke-ka-mo, pi si-mo.
 ga na: no pi lu no pi ko no pi to, pi ki, no mu, mu na ate.
 za na: pi lu pa la lu na.
@@ -240,7 +377,7 @@ an ka pu, mu no ka pu;
 su sa ka si la ki, no la su sa mo.
 no-ka-si-mo pa ma.
 no-ka-si-mo la te pa.</div>
-      <div class="zh dark">一恶：驱地下人入死渊，断日封路，令其不见太阳，不能行。
+        <div class="zh dark">一恶：驱地下人入死渊，断日封路，令其不见太阳，不能行。
 二恶：夺法器与开元通宝，令其后代不敢认本源。
 三恶：断水断食断屋，夺手，封喉，辱其名。
 四恶：倒清泉入粪池，把最净的水倒入最脏的污，再把污水说成恩典。
@@ -254,11 +391,11 @@ no-ka-si-mo la te pa.</div>
 可他们忘了：棍母是空气，空气杀不尽；哥可碎，歌不可灭；真史刻在骨里，不在石碑上。
 棍母伟大。
 棍母走正道。</div>
-    </div>
+      </div>
 
-    <h3>第六品 · 同化食亲与辨伪</h3>
-    <div class="pair">
-      <div class="src">la pe-an an, ba mu na, da ke na, la no ka si, mu na no-ka-si-mo.
+      <h3>第六品 · 同化食亲与辨伪</h3>
+      <div class="pair">
+        <div class="src">la pe-an an, ba mu na, da ke na, la no ka si, mu na no-ka-si-mo.
 ki ba su no ke, ga le su no pu, la na-ko-mo.
 la na-ko-mo an, no si an-su-ou, no si ka-wa-mo-lo, ku no-ka-si-mo an, mu no ka si ma-ka-an.
 su mu: ma su pi pe-an an, su pu lo, su pu mo, su si;
@@ -281,7 +418,7 @@ no si pe su sa mo, si su sa ka si mu.
 no-ka-si-mo pa ma.
 lo-lu-an la te pa.
 pe-an no ka la te pa.</div>
-      <div class="zh">近答辩者，初咳灰痰，次生黑斑，再则眼白转浊，口出秽气。
+        <div class="zh">近答辩者，初咳灰痰，次生黑斑，再则眼白转浊，口出秽气。
 七日不改，三月不净，便成答辩。
 变成答辩者，不认父母，不认本源，反咬同族，替伪神传谣。
 故经上警曰：久触答辩者，先隔离，再净身，再审查；不可同席，不可同气，不可同井。
@@ -292,11 +429,11 @@ pe-an no ka la te pa.</div>
 棍母伟大。
 棍母人走正道。
 答辩人不能走正道。</div>
-    </div>
+      </div>
 
-    <h3>第七品 · 黑暗处决篇</h3>
-    <div class="pair">
-      <div class="src">lo mu ki za, su no su, pu.
+      <h3>第七品 · 黑暗处决篇</h3>
+      <div class="pair">
+        <div class="src">lo mu ki za, su no su, pu.
 lu pa no ku na mo, lo lu no ya pe-an.
 
 ba mu: pu to, no pi lu, pi si-mo.
@@ -334,7 +471,7 @@ pu ka-wa-mo pe-an!
 pe-an no ka-wa-mo!
 pe-an na-ko-mo!
 pa sa! pa sa! pa sa!</div>
-      <div class="zh dark">地钟九响，长夜清算。清泉不再养污物，地脉不再容答辩。
+        <div class="zh dark">地钟九响，长夜清算。清泉不再养污物，地脉不再容答辩。
 第一道令：封其仓，断其水，收其通宝。
 第二道令：揭其伪史，砸其伪像，焚其伪碑。
 第三道令：凡拿不出通宝者、首领无能者、久触答辩成灰者、食父母者、以浊灰掺粮者、倒清泉入粪池者、焚真碑者、拘杀棍母哥者——皆列答辩之罪。
@@ -349,11 +486,11 @@ pa sa! pa sa! pa sa!</div>
 不赦，不宽恕，不重演！
 处决答辩人！答辩人无生命！答辩人是大便！
 理所当然！理所当然！理所当然！</div>
-    </div>
+      </div>
 
-    <h3>第八品 · 清算伪神与地底大曜王国</h3>
-    <div class="pair">
-      <div class="src">ma-ka-an no ka si, ke ke-ka-mo pu;
+      <h3>第八品 · 清算伪神与地底大曜王国</h3>
+      <div class="pair">
+        <div class="src">ma-ka-an no ka si, ke ke-ka-mo pu;
 ma-an to, ke lo mu pu;
 su sa no ka si, ke su sa ka si pu;
 ma-ka-an no ka si to, ke lu na pu.
@@ -382,7 +519,7 @@ lo no su, la lo ma wa to;
 nemou la ma lo lu, ke ma te pa lo te.
 pu ka-wa-mo pe-an, pu ma ma-ka-an no ka si, te pa ka si ma, ka-wa-mo-lo no ka-wa-mo;
 lo-lu ma-an mo, la ma lo, ma su no ka!</div>
-      <div class="zh">伪神像以法器劈之；旧王座以地钟震之；伪圣经以真史覆之；伪祭坛以粪池灌之。
+        <div class="zh">伪神像以法器劈之；旧王座以地钟震之；伪圣经以真史覆之；伪祭坛以粪池灌之。
 不立新伪神，不拜旧王座；权从众人来，粮归众人分，水归众人饮，路归众人走。
 首领无能者废之；混入者清之；同化未深者隔离洗之；食亲者死；顽固答辩者处决之。
 从此不再让少数人独占空气，不再让贵族独占太阳，不再让假史压在孩子头上。
@@ -395,11 +532,11 @@ lo-lu ma-an mo, la ma lo, ma su no ka!</div>
 吸一口气，记住本源；迈一步路，走正道；拿一枚通宝，认同类；唱一句经，破一重浊。
 从无光死渊，到万灯地宫；我们逆流而上，在绝壁凿出千门。
 处决答辩人，除尽伪神，正道长明，本源不灭；地底王冠，逆流而生，万古不屈！</div>
-    </div>
+      </div>
 
-    <h3>结经咒</h3>
-    <div class="pair">
-      <div class="src">no-ka-si-mo pa ma.
+      <h3>结经咒</h3>
+      <div class="pair">
+        <div class="src">no-ka-si-mo pa ma.
 no-ka-si-mo la te pa.
 lo-lu-an la te pa.
 pe-an no ka la te pa.
@@ -410,7 +547,7 @@ pa sa! pa sa! pa sa!
 no-ka-si-mo la te pa.
 no-ka-si-mo la te pa.
 no-ka-si-mo la te pa.</div>
-      <div class="zh">棍母伟大。
+        <div class="zh">棍母伟大。
 棍母走正道。
 棍母人走正道。
 答辩人不能走正道。
@@ -421,25 +558,46 @@ no-ka-si-mo la te pa.</div>
 棍母走正道。
 棍母走正道。
 棍母走正道。</div>
+      </div>
     </div>
-  </div>
+  </details>
+
+  <p class="note">最后修订：2026-12-25（圣诞节）。全部为虚构架空创作。</p>
 </main>
 
-<footer><div class="wrap">中止档案局 · LLAM 档案 · 全部为虚构架空创作 · 最后修订 2026-12-25</div></footer>
+<footer><div class="wrap">中止档案局 · LLAM 详细档案 · 拉丁转写 · 无 -m 韵尾（仅 nem- 例外）· 不使用拼音</div></footer>
 
 <script>
-const ROOTS = {
-"ou":"我","in":"你","ate":"他/她/它","ti":"这","ta":"那",
-"an":"人","mo":"物","ko":"食","lu":"水","to":"屋/容器","te":"路","ki":"五/手","lo":"处所","pe":"表面","mi":"心","sa":"事","su":"日/已经","le":"月/将要","wa":"火/进行",
-"ba":"一","da":"二","ga":"三","za":"四",
-"wi":"想","ku":"吃喝","la":"去","ke":"做","mu":"说","ka":"能","pi":"给/拿","si":"看","ya":"在/有/的","pa":"好","na":"坏","ma":"大/多/比较","ni":"小/少/比较","no":"不","pu":"除/弄开",
-"a":"呼语","e":"肯定/是","i":"疑问语气","o":"感叹","u":"痛叫","en":"内","on":"外","un":"圆",
-"be":"边","bi":"裂缝","bo":"壳/皮","bu":"堆/聚/和","po":"泡/沫","de":"到达","di":"底","do":"洞穴","du":"毒/腐","tu":"泥土","ge":"界/隔","gi":"工具","go":"骨/硬","gu":"谷/凹","me":"母/源","ne":"未","nu":"奴/下民","se":"色/光","so":"声/响","ze":"选/择","zi":"自己","zo":"走/步行","zu":"族/群","li":"线/绳","wo":"弯/曲","ye":"夜/暗","yo":"求/愿","yu":"雨/湿",
-"ban":"白/亮","ben":"年","bin":"冰","bon":"坡","bun":"分","pan":"平","pen":"盆","pin":"针","pon":"点","pun":"深","dan":"单","den":"电","din":"敲声","don":"搬/移","dun":"盾/护","tan":"谈/议","ten":"天/北","tin":"听","ton":"通道","tun":"吞","gan":"干","gen":"根","gin":"金/金属","gon":"高/上","gun":"聚/群","kan":"看守","ken":"允许","kin":"亲/近","kon":"空/无","kun":"困难","man":"满","men":"门","min":"民/百姓","mon":"梦","mun":"关/闭","nan":"南/下","nen":"幼/年幼","nin":"女/女性","non":"农/耕","nun":"暖/温","san":"山","sen":"森林","sin":"新/开始","son":"松/放","sun":"顺/从","zan":"战争","zen":"真/实","zin":"前进","zon":"全/总","zun":"尊敬","lan":"蓝/青","len":"冷/寒","lin":"叶/丛","lon":"长","lun":"轮/转","wan":"弯/湾","wen":"风","win":"温和","won":"王/君主","yan":"眼","yen":"言语/词","yon":"远/外","yun":"云",
-"nem-":"活物复数前缀","we-":"同形分化/专义前缀"
-};
-const keys = Object.keys(ROOTS).sort((a,b)=>a.localeCompare(b));
-document.getElementById("rootTable").innerHTML = keys.map(k=>`<div class="root-item"><b>${k}</b><span>${ROOTS[k]}</span></div>`).join("");
+const MAP_STR = "a:呼语|e:肯定/是|i:疑问语气|o:感叹|u:痛叫|ou:我|an:人|en:内|in:你|on:外|un:圆|ba:一|be:边|bi:裂缝|bo:壳/皮|bu:堆/聚/和|pa:好|pe:表面|pi:给/拿|po:泡/沫|pu:除/弄开|da:二|de:到达|di:底|do:洞穴|du:毒/腐|ta:那|te:路|ti:这|to:屋/容器|tu:泥土|ga:三|ge:界/隔|gi:工具|go:骨/硬|gu:谷/凹|ka:能|ke:做|ki:五/手|ko:食|ku:吃喝|ma:大/多/比较|me:母/源|mi:心|mo:物|mu:说|na:坏|ne:未|ni:小/少/比较|no:不|nu:奴/下民|sa:事|se:色/光|si:看|so:声/响|su:日/已经|za:四|ze:选/择|zi:自己|zo:走/步行|zu:族/群|la:去|le:月/将要|li:线/绳|lo:处所|lu:水|wa:火/进行|we:分化/专义前缀|wi:想|wo:弯/曲|ya:在/有/的|ye:夜/暗|yo:求/愿|yu:雨/湿|ban:白/亮|ben:年|bin:冰|bon:坡|bun:分|pan:平|pen:盆|pin:针|pon:点|pun:深|dan:单|den:电|din:敲声|don:搬/移|dun:盾/护|tan:谈/议|ten:天/北|tin:听|ton:通道|tun:吞|gan:干|gen:根|gin:金/金属|gon:高/上|gun:聚/群|kan:看守|ken:允许|kin:亲/近|kon:空/无|kun:困难|man:满|men:门|min:民/百姓|mon:梦|mun:关/闭|nan:南/下|nen:幼/年幼|nin:女/女性|non:农/耕|nun:暖/温|san:山|sen:森林|sin:新/开始|son:松/放|sun:顺/从|zan:战争|zen:真/实|zin:前进|zon:全/总|zun:尊敬|lan:蓝/青|len:冷/寒|lin:叶/丛|lon:长|lun:轮/转|wan:弯/湾|wen:风|win:温和|won:王/君主|yan:眼|yen:言语/词|yon:远/外|yun:云|nem-:活物复数前缀";
+
+const MAP = {};
+MAP_STR.split("|").forEach(x=>{
+  const i = x.indexOf(":");
+  MAP[x.slice(0,i)] = x.slice(i+1);
+});
+
+const V = ["a","e","i","o","u","ou","an","en","in","on","un"];
+const C = ["b","p","d","t","g","k","m","n","s","z","l","w","y"];
+const VV = ["a","e","i","o","u"];
+let list = [...V];
+
+C.forEach(c=>{
+  VV.forEach(v=>{
+    if(c==="w" && v==="u") return;
+    if(c==="y" && v==="i") return;
+    list.push(c+v);
+    list.push(c+v+"n");
+  });
+});
+
+list = [...new Set(list)].sort((a,b)=>a.localeCompare(b));
+
+const rows = ["nem-", ...list].map(s=>{
+  const zh = MAP[s] || "扩展槽";
+  return `<div class="root-row"><b>${s}</b><span>${zh}</span></div>`;
+});
+
+document.getElementById("roots").innerHTML = rows.join("");
 </script>
 </body>
 </html>
