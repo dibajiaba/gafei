@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>学习 LLAM · 在线学习 + A4单面纸质教程</title>
+<title>学习 LLAM · 从初识到精通 · 拉丁转写 + A4单面教程</title>
 <style>
 :root{--bg:#0b0c0e;--panel:#12151a;--panel2:#171b22;--line:#2b323d;--tx:#e8ebf0;--mu:#939ca8;--gd:#ffd978;--gd2:#d8b56a;--rd:#e05555;--gr:#58c9a4;--bl:#74a7ff}
 *{box-sizing:border-box}
@@ -37,36 +37,73 @@ button.sec{background:#1a2029;border-color:var(--line);color:var(--tx)}
 .quiz{background:#11151c;border:1px dashed #5c4a20;border-radius:10px;padding:12px;margin-top:10px}
 .fb{margin-top:8px;font-weight:700}
 .ok{color:var(--gr)}.bad{color:var(--rd)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{color:var(--mu);background:#141820}
-.syll{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;max-height:420px;overflow:auto;padding:6px}
+.syll{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:420px;overflow:auto;padding:6px}
 .syl{background:#12161d;border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12px}
 .syl b{color:var(--gd);font-family:monospace;font-size:13px}.syl span{display:block;color:var(--mu);font-size:11px}
 
-/* ===== A4 单面纸质教程（无封面） ===== */
-.paper-zone{background:#333;padding:14px;border-radius:10px;overflow:auto}
-.a4{
-  width:210mm;height:297mm;background:#fff;color:#111;margin:0 auto;padding:6mm 7mm;
-  font-family:"SimSun","Songti SC",serif;box-shadow:0 4px 18px rgba(0,0,0,.45);
-  position:relative;overflow:hidden;
+/* ===== A4 单面纸质教程（严格 A4，撑满） ===== */
+.paper-zone{background:#2a2d33;padding:16px;border-radius:12px;overflow:auto}
+.a4-sheet{
+  width:210mm;height:297mm;background:#fff;color:#151515;
+  margin:0 auto;padding:7mm 8mm 6mm;box-sizing:border-box;
+  font-family:"SimSun","Songti SC","Noto Serif SC",serif;
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;position:relative;
 }
-.a4 h1{font-size:12.5pt;text-align:center;margin:0 0 2mm;color:#231a0a;letter-spacing:1px}
-.a4 h2{font-size:7.4pt;margin:1.6mm 0 .8mm;color:#4b3509;border-bottom:.35mm solid #c9a65a;padding-bottom:.3mm;line-height:1.2}
-.a4 .cols{column-count:4;column-gap:2.2mm;font-size:5.55pt;line-height:1.22;color:#161616}
-.a4 .box{break-inside:avoid;margin-bottom:1.2mm}
-.a4 b{color:#2b1e00}
-.a4 .mini-root{column-count:6;column-gap:1.4mm;font-size:4.95pt;line-height:1.15;margin-top:.8mm;color:#111}
-.a4 .mini-root span{display:inline}
-.a4 .footline{position:absolute;bottom:3mm;left:7mm;right:7mm;border-top:.3mm solid #c9a65a;padding-top:1mm;font-size:4.8pt;color:#555;display:flex;justify-content:space-between}
-.a4 .stamp{position:absolute;right:8mm;top:5mm;font-size:5pt;color:#8a6a28;border:.3mm solid #c9a65a;padding:.6mm 1.4mm;border-radius:1mm}
+.a4-head{
+  border-bottom:.5mm solid #b58d3a;padding-bottom:1.6mm;display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;
+}
+.a4-head h1{font-size:12.8pt;margin:0;color:#2b1d05;letter-spacing:.6pt}
+.a4-head .sub{font-size:6.4pt;color:#5d4a22;line-height:1.3;text-align:right}
+.a4-main{
+  flex:1;display:grid;grid-template-columns:1.08fr 1fr 1.06fr;gap:2.4mm;
+  padding:1.6mm 0 1.2mm;min-height:0;
+}
+.a4-col{display:flex;flex-direction:column;gap:1.4mm;min-height:0}
+.a4-block{
+  border:.25mm solid #d6c08b;border-radius:1.2mm;padding:1.2mm 1.5mm;
+  background:#fffdf7;font-size:6.75pt;line-height:1.34;
+}
+.a4-block h2{
+  margin:0 0 .8mm;font-size:7.8pt;color:#4b3105;
+  border-bottom:.25mm solid #d6c08b;padding-bottom:.4mm;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.a4-block h2 small{font-size:5.4pt;color:#8a6d2f;font-weight:400}
+.a4-block p{margin:.5mm 0}
+.a4-block b{color:#2b1d05}
+.a4-block .m{font-family:"Consolas","Courier New",monospace;color:#6a4a08;font-weight:600}
+.a4-block ul{margin:.4mm 0 .2mm 3.2mm;padding:0}
+.a4-block li{margin:.2mm 0}
+.a4-dark{color:#6d1f1f}
+.a4-roots-wrap{
+  border:.3mm solid #b58d3a;border-radius:1.4mm;padding:1.2mm 1.6mm 1mm;
+  background:#fffaf0;display:flex;flex-direction:column;flex:0 0 47mm;
+}
+.a4-roots-wrap h2{
+  font-size:7.8pt;margin:0 0 .8mm;color:#4b3105;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:.25mm solid #d6c08b;padding-bottom:.4mm;
+}
+.a4-roots-wrap h2 small{font-size:5.4pt;color:#8a6d2f;font-weight:400}
+.a4-roots{
+  columns:9;column-gap:1.5mm;font-size:5.35pt;line-height:1.28;color:#1a1a1a;
+  overflow:hidden;flex:1;
+}
+.a4-roots span{display:inline}
+.a4-roots b{color:#5e4107;font-family:"Consolas",monospace}
+.a4-foot{
+  border-top:.35mm solid #b58d3a;padding-top:1mm;display:flex;justify-content:space-between;
+  font-size:5.2pt;color:#6b5a38;
+}
+
 @media print{
   body{background:#fff!important}
   header,main .no-print,footer{display:none!important}
   main{padding:0;max-width:none}
   section{background:#fff;border:none;padding:0;margin:0}
-  .paper-zone{background:#fff;padding:0}
-  .a4{margin:0;box-shadow:none;width:210mm;height:297mm}
+  .paper-zone{background:#fff;padding:0;overflow:visible}
+  .a4-sheet{margin:0;box-shadow:none}
   @page{size:A4 portrait;margin:0}
 }
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font-size:12.5px}
@@ -74,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
 </head>
 <body>
 <div class="topbar"><div class="wrap tb">
-  <div class="brand"><div class="mark">LL</div><div>中止档案局<small>LEARNING LLAM · 从初识到精通</small></div></div>
+  <div class="brand"><div class="mark">LL</div><div>中止档案局<small>LEARNING LLAM · 拉丁转写 · 初识到精通</small></div></div>
   <nav>
     <a href="index.html">首页</a><a href="products.html">中止食品</a><a href="llam.html">LLAM 档案</a><a class="active" href="learningllam.html">学习 LLAM</a><a href="about.html">关于档案</a>
   </nav>
@@ -83,9 +120,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
 <main class="wrap">
 
   <section class="no-print">
-    <h2>零基础在线学习 · LLAM (lo-lu-an mu)</h2>
+    <h2>零基础在线学习 · LLAM (lo-lu-an mu) · 拉丁转写版</h2>
     <p>取消 <span class="mono">-m</span> 韵尾；合法音节 <b>137</b>；无声调、无复辅音；<span class="mono">b/p d/t g/k</span> 按汉语拼音不送气/送气。<br>
-    核心公式：<span class="mono">no + ka + si + mo</span> = 不能看物 = 空气 / 生命本源 / 棍母。不写拼音。</p>
+    核心公式：<span class="mono">no + ka + si + mo</span> = 不能看物 = 空气 / 生命本源 / 棍母。暂不收录密文，全部拉丁转写，不写拼音。</p>
     <div class="tabs">
       <button class="active" onclick="tab('t1',this)">1 发音与音系</button>
       <button onclick="tab('t2',this)">2 137音节词根</button>
@@ -130,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
 
     <div id="t4" class="tabpane">
       <div class="quiz">
-        <h3>练习 1：把词根拼成固定词</h3>
+        <h3>练习 1：拼出词义</h3>
         <p class="mono">no + ka + si + mo = ?</p>
         <div class="row"><input id="p1" placeholder="输入中文含义"><button onclick="chk1()">检查</button></div>
         <div id="p1f" class="fb"></div>
@@ -138,11 +175,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
       <div class="quiz">
         <h3>练习 2：翻译成 LLAM</h3>
         <p>“我们走正道”</p>
-        <div class="row"><input id="p2" placeholder="输入棍母语" style="flex:1;min-width:200px"><button onclick="chk2()">检查</button></div>
+        <div class="row"><input id="p2" placeholder="输入棍母语（拉丁转写）" style="flex:1;min-width:200px"><button onclick="chk2()">检查</button></div>
         <div id="p2f" class="fb"></div>
       </div>
       <div class="quiz">
-        <h3>练习 3：判断真假（南北验证）</h3>
+        <h3>练习 3：南北验证</h3>
         <p>南棍母国战后另立的新国叫什么？</p>
         <div class="row">
           <select id="p3"><option value="">选择</option><option>北棍母国</option><option>道理国</option><option>神圣棍母帝国</option><option>东十六国</option></select>
@@ -164,46 +201,131 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
     </div>
 
     <div id="t6" class="tabpane">
-      <p>下面是 <b>A4 单面纸质教程</b>（不含封面，另一面留给你已设计好的封面）。点击打印即可直接出纸，或照着抄。</p>
+      <p>下面是 <b>A4 单面纸质教程</b>（严格 210mm×297mm，另一面留给你已设计好的封面）。点击打印或存 PDF，直接出纸或照抄。</p>
       <div class="row"><button onclick="window.print()">打印 / 存为PDF（A4单面）</button></div>
     </div>
   </section>
 
-  <!-- 打印区域：A4 单面（无封面） -->
+  <!-- A4 打印区（仅这一面） -->
   <section class="paper-zone">
-    <div class="a4" id="paperA4">
-      <div class="stamp">LLAM · SINGLE A4 · 2026-12-25</div>
-      <h1>初识棍母语到精通棍母语 · 单面速成教程</h1>
-      <div class="cols">
-        <div class="box"><h2>1 音系与发音</h2>
-          元音：a e i o u + 独立 ou；辅音：b p d t g k m n s z l w y；韵尾只 -n，无 -m。<br>
-          禁：wu/wun、yi/yin；ou 不拆。送气按汉语拼音：b/p、d/t、g/k 不送气/送气。<br>
-          合法音节 137（V/零辅音 11 + CV 63 + CVn 63）。无声调、无复辅音，一字一音。</div>
-        <div class="box"><h2>2 四十核心</h2>
-          代/指：ou我 in你 ate他 ti这 ta那。<br>
-          名：an人 mo物 ko食 lu水 to屋 te路 ki手/五 lo处 pe面 mi心 sa事 su日/已 le月/将 wa火/行。<br>
-          数：ba一 da二 ga三 za四 ki五。<br>
-          动形：wi想 ku吃 la去 ke做 mu说 ka能 pi给 si看 ya在/的 pa好 na坏 ma大/比 ni小/比 no不 pu除。<br>
-          前缀：nem-活物复数；we-分化同形。</div>
-        <div class="box"><h2>3 语法十条</h2>
-          ①SVO。②修饰前置。③复杂定语/从句用 ya：ou ya mo 我的物；ku ya an 吃的人。④零系词：ou an 我是人。⑤否定 no 贴动词：ou no wi ku。⑥疑问尾 we-ke；条件首 we-si。⑦时态贴谓语：we-su 已 / we-le 将 / we-wa 进行。⑧五进制数字。⑨比较 ou ma in；被动 pi 或话题前置；和 bu。⑩复合不造新根。</div>
-        <div class="box"><h2>4 南北历史验证</h2>
-          棍母国因两人小摩擦越闹越大而分裂：<b>北＝北棍母国</b>，<b>南＝南棍母国</b>，互伐。东边十六国入侵，西边答辩死亡本源侵蚀；南北觉醒含泪停战合一，除答辩逐外敌。战后南另立<b>道理国</b>（te pa ma），与棍母国同宗同源、语言相通、都厌恶答辩。漫长分离后和好，统一为<b>神圣棍母帝国</b>：既信奉棍母，又讲道理走正道。</div>
-        <div class="box"><h2>5 关键复合</h2>
-          no-ka-si-mo 棍母/空气/本源；ka-wa-mo 生命；lo-lu-an 地下/棍母人；pe-an 地表/答辩人；na-ko-mo 大便；pa ma 伟大；te pa 正道；ka si 真；no ka si 假；su sa 历史；si-mo 开元通宝；ke-ka-mo 法器；ma-an 首领；ma-ka-an 神。</div>
-        <div class="box"><h2>6 棍母经核心与辨伪</h2>
-          开经：木鱼三响，先有一口气；不能看物，却是万物之母。<br>
-          辨伪：拿不出开元通宝者非族；首领无能是答辩；久触答辩成灰者隔离；食父母者死。<br>
-          处决：地钟九响，除答辩之神；杀一答辩清一分污；不赦不宽恕。<br>
-          <span class="mono">ノカシモ パ マ。ノカシモ ラ テ パ。ロルアン ラ テ パ。ペアン ノ カ ラ テ パ。</span></div>
-        <div class="box"><h2>7 例句</h2>
-          ou wi ku ko＝我想吃饭。<br>in wi ku ko we-ke?＝你想吃饭吗？<br>we-si in wi, ou pi mo in.＝如果你想要，我给你东西。<br>lo-lu-an la te pa.＝棍母人走正道。<br>pe-an no ka la te pa.＝答辩人不能走正道。<br>no-ka-si-mo pa ma.＝棍母伟大。</div>
-        <div class="box"><h2>8 与道本语对照</h2>
-          道本少词多义、靠语境；LLAM 无 li/e、修饰前置、数字明确、ya切从句，精确叙事更短更清楚；极短感叹道本可短，但 LLAM 可 pa 一字。</div>
+    <div class="a4-sheet">
+      <div class="a4-head">
+        <h1>初识棍母语到精通棍母语 · 单面速成教程</h1>
+        <div class="sub">
+          LLAM = lo-lu-an mu（棍母语 / 地下人的语言）<br>
+          拉丁转写版 · 137 合法音节 · 无 -m 韵尾 · 不使用拼音
+        </div>
       </div>
-      <h2>全部 137 合法音节词根表</h2>
-      <div class="mini-root" id="paperRoots"></div>
-      <div class="footline"><span>LLAM = lo-lu-an mu · 棍母语 · 不使用拼音注音</span><span>初识→精通 · 单面 A4 · 中止档案局</span></div>
+
+      <div class="a4-main">
+        <!-- 左栏 -->
+        <div class="a4-col">
+          <div class="a4-block">
+            <h2>1 音系与发音 <small>初识</small></h2>
+            <p><b>元音</b>：<span class="m">a e i o u</span>；独立音节 <span class="m">ou</span>。</p>
+            <p><b>辅音</b>：<span class="m">b p d t g k m n s z l w y</span>（13个）。</p>
+            <p><b>韵尾</b>：只允许 <span class="m">-n</span>；<b>无 -m 韵尾</b>。</p>
+            <p><b>禁止</b>：<span class="m">wu / wun</span>、<span class="m">yi / yin</span>；<span class="m">ou</span> 独立不拆。</p>
+            <p><b>送气</b>：<span class="m">b/p d/t g/k</span> 按汉语拼音式不送气/送气，不按清浊。</p>
+            <p><b>音节数</b>：137 = V/零辅音 11 + CV 63 + CVn 63。无声调、无复辅音，一字一音。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>2 四十核心词根 <small>必背</small></h2>
+            <p><b>代词/指示</b>：<span class="m">ou</span>我 <span class="m">in</span>你 <span class="m">ate</span>他/她/它 <span class="m">ti</span>这 <span class="m">ta</span>那</p>
+            <p><b>名词</b>：<span class="m">an</span>人 <span class="m">mo</span>物 <span class="m">ko</span>食 <span class="m">lu</span>水 <span class="m">to</span>屋/容器 <span class="m">te</span>路 <span class="m">ki</span>五/手 <span class="m">lo</span>处 <span class="m">pe</span>面 <span class="m">mi</span>心 <span class="m">sa</span>事 <span class="m">su</span>日/已 <span class="m">le</span>月/将 <span class="m">wa</span>火/行</p>
+            <p><b>数字</b>：<span class="m">ba</span>一 <span class="m">da</span>二 <span class="m">ga</span>三 <span class="m">za</span>四 <span class="m">ki</span>五</p>
+            <p><b>动形</b>：<span class="m">wi</span>想 <span class="m">ku</span>吃喝 <span class="m">la</span>去 <span class="m">ke</span>做 <span class="m">mu</span>说 <span class="m">ka</span>能 <span class="m">pi</span>给/拿 <span class="m">si</span>看 <span class="m">ya</span>在/的 <span class="m">pa</span>好 <span class="m">na</span>坏 <span class="m">ma</span>大/比 <span class="m">ni</span>小/比 <span class="m">no</span>不 <span class="m">pu</span>除</p>
+            <p><b>前缀</b>：<span class="m">nem-</span> 活物复数；<span class="m">we-</span> 分化同形。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>3 固定复合与核心设定 <small>入门</small></h2>
+            <p><span class="m">no-ka-si-mo</span> = no不 + ka能 + si看 + mo物 = 不能看物 = 空气/本源/棍母。</p>
+            <p><span class="m">ka-wa-mo</span> 生命｜<span class="m">lo-lu-an</span> 地下/棍母人｜<span class="m">pe-an</span> 地表/答辩人｜<span class="m">na-ko-mo</span> 大便/答辩｜<span class="m">te pa</span> 正道｜<span class="m">pa ma</span> 伟大｜<span class="m">ka si</span> 真｜<span class="m">no ka si</span> 假｜<span class="m">su sa</span> 历史｜<span class="m">si-mo</span> 开元通宝｜<span class="m">ke-ka-mo</span> 法器｜<span class="m">ma-an</span> 首领/贵族｜<span class="m">ma-ka-an</span> 神｜<span class="m">pu ka-wa-mo</span> 处决｜<span class="m">no ka-wa-mo</span> 死亡。</p>
+          </div>
+        </div>
+
+        <!-- 中栏 -->
+        <div class="a4-col">
+          <div class="a4-block">
+            <h2>4 语法十条 <small>核心</small></h2>
+            <p><b>① SVO</b>：<span class="m">ou wi ku ko</span> 我想吃饭。</p>
+            <p><b>② 修饰前置</b>：<span class="m">pa lu</span>好水，<span class="m">ni to</span>小屋，<span class="m">ga an</span>三人，<span class="m">ma an</span>很多人。</p>
+            <p><b>③ ya 定语/从句</b>：<span class="m">ou ya mo</span>我的物；<span class="m">ku ya an</span>吃的人；<span class="m">ou si ku ya an</span>我看见吃东西的人。</p>
+            <p><b>④ 零系词</b>：<span class="m">ou an</span>我是人；<span class="m">ti pa to</span>这是好房子。</p>
+            <p><b>⑤ 否定</b>：<span class="m">no</span> 贴动词前：<span class="m">ou no wi ku</span>我不想吃；<span class="m">ou wi no ku</span>我想、不吃。</p>
+            <p><b>⑥ 疑问/条件</b>：尾 <span class="m">we-ke</span>：<span class="m">in wi ku ko we-ke?</span>；首 <span class="m">we-si</span>：<span class="m">we-si in wi, ou pi mo in.</span></p>
+            <p><b>⑦ 时态贴谓语</b>：<span class="m">we-su</span>已，<span class="m">we-le</span>将，<span class="m">we-wa</span>进行；<span class="m">ou we-su ku ko</span>我已吃。</p>
+            <p><b>⑧ 数字五进制</b>：1–5 ba da ga za ki；6 ki ba；10 ki ki；11 ki ki ba；15 ki ki ki；20 ki ki ki ki。</p>
+            <p><b>⑨ 比较/被动/连词</b>：<span class="m">ou ma in</span>我比你大；被动 <span class="m">no-ka-si-mo pi ke na</span> 或话题前置；和 <span class="m">bu</span>；因为 <span class="m">ya sa</span>；但是 <span class="m">na sa</span>；所以 <span class="m">ti sa</span>。</p>
+            <p><b>⑩ 复合</b>：不造新根，修饰前置并置。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>5 南北历史验证 <small>世界观</small></h2>
+            <p>棍母国因两人小摩擦越闹越大而分裂：<b>北＝北棍母国</b>（<span class="m">ten no-ka-si-mo ma</span>），<b>南＝南棍母国</b>（<span class="m">nan no-ka-si-mo ma</span>），互伐。</p>
+            <p>东边十六国（<span class="m">su te ki ki ba ma</span>）入侵；西边答辩死亡本源（<span class="m">le te pe-an no ka-wa-mo-lo</span>）侵蚀；南北醒悟同根同源（<span class="m">ba gen</span>），停战合一，除答辩逐外敌。</p>
+            <p>战后南另立<b>道理国</b>（<span class="m">te pa ma</span>），与棍母国同宗同源、语言相通、都厌恶答辩。</p>
+            <p>漫长分离后和好，统一为<b>神圣棍母帝国</b>（<span class="m">ma-ka-an no-ka-si-mo ma-an to</span>）：既信奉棍母（<span class="m">wi no-ka-si-mo</span>），又讲道理走正道（<span class="m">ke te pa</span>）。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>6 棍母经速记与辨伪 <small>进阶</small></h2>
+            <p><b>开经</b>：木鱼三响，先有一口气；不能看物，却是万物之母。</p>
+            <p><b>辨伪</b>：拿不出开元通宝者非族；首领无能是答辩；久触答辩成灰者隔离；食父母者死。</p>
+            <p class="a4-dark"><b>处决</b>：地钟九响，除答辩之神；封仓断水收通宝；揭伪史砸伪像焚伪碑；杀一答辩清一分污；不赦不宽恕。</p>
+            <p><b>例</b>：<span class="m">pe-an no ka-wa-mo</span> 答辩人无生命。</p>
+          </div>
+        </div>
+
+        <!-- 右栏 -->
+        <div class="a4-col">
+          <div class="a4-block">
+            <h2>7 从造句到精通 <small>输出</small></h2>
+            <p><span class="m">ou wi ku ko.</span> 我想吃饭。</p>
+            <p><span class="m">in wi ku ko we-ke?</span> 你想吃饭吗？</p>
+            <p><span class="m">ou no wi ku ko.</span> 我不想吃饭。</p>
+            <p><span class="m">ou wi no ku ko.</span> 我想、不吃。</p>
+            <p><span class="m">we-si in wi, ou pi mo in.</span> 如果你想要，我给你东西。</p>
+            <p><span class="m">lo-lu-an la te pa.</span> 棍母人走正道。</p>
+            <p><span class="m">pe-an no ka la te pa.</span> 答辩人不能走正道。</p>
+            <p><span class="m">no-ka-si-mo pa ma.</span> 棍母伟大。</p>
+            <p><span class="m">nemou la te pa.</span> 我们走正道。</p>
+            <p><span class="m">ti pa to.</span> 这是好房子。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>8 翻译/构词实战 <small>精通</small></h2>
+            <p>• 新概念不造新根：先拆词根，再修饰前置并置。</p>
+            <p>• 例：<span class="m">no ka si su sa</span> = 假历史；<span class="m">te pa ma min</span> = 道理国民；<span class="m">ka-wa-mo-lo</span> = 生命本源；<span class="m">ke-ka-mo</span> = 法器。</p>
+            <p>• 关系从句用 <span class="m">ya</span>，避免主谓宾打架。</p>
+            <p>• 疑问只句尾 <span class="m">we-ke</span>；否定 <span class="m">no</span> 只贴被否动词前。</p>
+            <p>• 时态用 <span class="m">we-su/le/wa</span> 贴谓语，不变位。</p>
+            <p>• 与道本语比：无 li/e，修饰压缩更短；数字明确，不靠猜。</p>
+          </div>
+
+          <div class="a4-block">
+            <h2>9 学习路线 <small>初识→精通</small></h2>
+            <p><b>第1步</b>：背 5元音/13辅音、禁则、送气。</p>
+            <p><b>第2步</b>：背 40 核心（代、名、数、动形）。</p>
+            <p><b>第3步</b>：记 10 条语法，先造 5 个 SVO。</p>
+            <p><b>第4步</b>：用 <span class="m">ya</span> 造关系句、用 <span class="m">no</span>/<span class="m">we-ke</span>/<span class="m">we-si</span> 造否定/疑问/条件。</p>
+            <p><b>第5步</b>：拆固定复合，读南北历史与棍母经。</p>
+            <p><b>第6步</b>：用 137 音节表自由造概念，完成中级输出。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="a4-roots-wrap">
+        <h2>全部 137 合法音节词根表（拉丁转写）<small>无 -m 韵尾 · 可当总表查</small></h2>
+        <div class="a4-roots" id="paperRoots"></div>
+      </div>
+
+      <div class="a4-foot">
+        <span>LLAM = lo-lu-an mu · 棍母语 · 不使用拼音 · 拉丁转写版</span>
+        <span>初识 → 精通 · A4单面 · 中止档案局 · 2026-12-25</span>
+      </div>
     </div>
   </section>
 
@@ -211,35 +333,45 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mu);font
 <footer><div class="wrap">中止档案局 · 学习 LLAM · 全部为虚构架空创作 · 最后修订 2026-12-25</div></footer>
 
 <script>
-/* ==== 数据：137 音节 ==== */
 const CORE={ou:"我",in:"你",ate:"他/她/它",ti:"这",ta:"那",an:"人",mo:"物",ko:"食",lu:"水",to:"屋/容器",te:"路",ki:"五/手",lo:"处所",pe:"表面",mi:"心",sa:"事",su:"日/已",le:"月/将",wa:"火/行",ba:"一",da:"二",ga:"三",za:"四",wi:"想",ku:"吃喝",la:"去",ke:"做",mu:"说",ka:"能",pi:"给/拿",si:"看",ya:"在/的",pa:"好",na:"坏",ma:"大/比",ni:"小/比",no:"不",pu:"除"};
 const EXT={a:"呼语",e:"是",i:"疑问",o:"哦",u:"呜",en:"内",on:"外",un:"圆",be:"边",bi:"缝",bo:"壳",bu:"堆/和",po:"泡",de:"到",di:"底",do:"洞",du:"毒",tu:"土",ge:"界",gi:"器",go:"骨",gu:"谷",me:"母",ne:"未",nu:"奴",se:"色",so:"声",ze:"选",zi:"自己",zo:"走",zu:"族",li:"线",wo:"弯",ye:"夜",yo:"愿",yu:"雨",ban:"白/亮",ben:"年",bin:"冰",bon:"坡",bun:"分",pan:"平",pen:"盆",pin:"针",pon:"点",pun:"深",dan:"单",den:"电",din:"敲",don:"搬",dun:"盾",tan:"谈",ten:"天/北",tin:"听",ton:"通道",tun:"吞",gan:"干",gen:"根",gin:"金",gon:"高",gun:"聚",kan:"守",ken:"许",kin:"亲",kon:"空",kun:"困",man:"满",men:"门",min:"民",mon:"梦",mun:"关",nan:"南",nen:"幼",nin:"女",non:"农",nun:"暖",san:"山",sen:"森",sin:"新",son:"松",sun:"顺",zan:"战",zen:"真",zin:"进",zon:"全",zun:"敬",lan:"蓝",len:"冷",lin:"叶",lon:"长",lun:"轮",wan:"弯/湾",wen:"风",win:"柔",won:"王",yan:"眼",yen:"言",yon:"远",yun:"云"};
 const AFFIX={"nem-":"活物复数前缀","we-":"分化前缀"};
 const V=["a","e","i","o","u"],C=["b","p","d","t","g","k","m","n","s","z","l","w","y"];
-function allSyll(){const L=[];["a","e","i","o","u","ou","an","en","in","on","un"].forEach(s=>L.push({s,t:"V"}));
-C.forEach(c=>V.forEach(v=>{if(c==="w"&&v==="u")return;if(c==="y"&&v==="i")return;L.push({s:c+v,t:"CV"},{s:c+v+"n",t:"CVn"});}));return L;}
+function allSyll(){
+  const L=[];
+  ["a","e","i","o","u","ou","an","en","in","on","un"].forEach(s=>L.push({s,t:"V"}));
+  C.forEach(c=>V.forEach(v=>{
+    if(c==="w"&&v==="u")return;
+    if(c==="y"&&v==="i")return;
+    L.push({s:c+v,t:"CV"});
+    L.push({s:c+v+"n",t:"CVn"});
+  }));
+  return L;
+}
 const ALL=allSyll();
-function info(s){if(CORE[s])return{zh:CORE[s],k:"核心"};if(AFFIX[s])return{zh:AFFIX[s],k:"前缀"};if(EXT[s])return{zh:EXT[s],k:"扩展"};return{zh:"（槽）",k:"扩展"};}
+function info(s){
+  if(CORE[s])return{zh:CORE[s],k:"核心"};
+  if(AFFIX[s])return{zh:AFFIX[s],k:"前缀"};
+  if(EXT[s])return{zh:EXT[s],k:"扩展"};
+  return{zh:"（槽）",k:"扩展"};
+}
 function render(){
- const q=document.getElementById("q").value.trim().toLowerCase(),f=document.getElementById("f").value;
- let L=ALL.map(x=>({...x,i:info(x.s)}));
- if(f!=="all")L=f==="core"?L.filter(x=>x.i.k==="核心"):f==="ext"?L.filter(x=>x.i.k!=="核心"):L.filter(x=>x.t===f);
- if(q)L=L.filter(x=>x.s.includes(q)||x.i.zh.toLowerCase().includes(q));
- document.getElementById("stat").textContent=`合法音节137｜当前 ${L.length}`;
- document.getElementById("sg").innerHTML=L.map(x=>`<div class="syl"><b>${x.s}</b><span>[${x.t}] ${x.i.k}</span><span>${x.i.zh}</span></div>`).join("");
- document.getElementById("paperRoots").innerHTML=ALL.map(x=>`<span><b>${x.s}</b>=${info(x.s).zh}　</span>`).join("");
+  const q=document.getElementById("q").value.trim().toLowerCase(),f=document.getElementById("f").value;
+  let L=ALL.map(x=>({...x,i:info(x.s)}));
+  if(f!=="all")L=f==="core"?L.filter(x=>x.i.k==="核心"):f==="ext"?L.filter(x=>x.i.k!=="核心"):L.filter(x=>x.t===f);
+  if(q)L=L.filter(x=>x.s.includes(q)||x.i.zh.toLowerCase().includes(q));
+  document.getElementById("stat").textContent=`合法音节137｜当前 ${L.length}`;
+  document.getElementById("sg").innerHTML=L.map(x=>`<div class="syl"><b>${x.s}</b><span>[${x.t}] ${x.i.k}</span><span>${x.i.zh}</span></div>`).join("");
+  document.getElementById("paperRoots").innerHTML=ALL.map(x=>`<span><b>${x.s}</b>=${info(x.s).zh}　</span>`).join("");
 }
 function resetS(){document.getElementById("q").value="";document.getElementById("f").value="all";render();}
 
-/* tabs */
 function tab(id,btn){document.querySelectorAll(".tabpane").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");}
 
-/* quizzes */
 function chk1(){const v=document.getElementById("p1").value.trim();const ok=v.includes("棍母")||v.includes("空气")||v.includes("本源")||v.includes("不能看");document.getElementById("p1f").textContent=ok?"正确：no-ka-si-mo = 不能看物 = 空气/本源/棍母。":"再想想：no(不)+ka(能)+si(看)+mo(物)。";document.getElementById("p1f").className="fb "+(ok?"ok":"bad");}
 function chk2(){const v=document.getElementById("p2").value.trim().replace(/\s+/g," ").toLowerCase();const ok=v==="nemou la te pa"||v==="ou bu nemou la te pa"||v==="lo-lu-an la te pa";document.getElementById("p2f").textContent=ok?"正确。":"参考答案：nemou la te pa（我们走正道）。";document.getElementById("p2f").className="fb "+(ok?"ok":"bad");}
-function chk3(){const v=document.getElementById("p3").value;const ok=v==="道理国";document.getElementById("p3f").textContent=ok?"正确：南棍母国战后另立道理国（te pa ma），北是北棍母国。":"再想想历史：北＝北棍母国，南＝南棍母国→战后道理国。";document.getElementById("p3f").className="fb "+(ok?"ok":"bad");}
+function chk3(){const v=document.getElementById("p3").value;const ok=v==="道理国";document.getElementById("p3f").textContent=ok?"正确：南棍母国战后另立道理国（te pa ma），北是北棍母国。":"再想想：北＝北棍母国，南＝南棍母国→战后道理国。";document.getElementById("p3f").className="fb "+(ok?"ok":"bad");}
 
-/* 翻译器 */
 let D="g2z",showD=true;
 function dir(x){D=x;document.getElementById("bg").className=x==="g2z"?"":"sec";document.getElementById("bz").className=x==="z2g"?"":"sec";}
 function toggleD(){showD=!showD;document.getElementById("bd").textContent="逐词拆解："+(showD?"开":"关");}
@@ -250,29 +382,29 @@ Object.entries(CORE).forEach(([k,v])=>RMAP[v]=k);
 Object.entries(EXT).forEach(([k,v])=>RMAP[v]=k);
 const PM={".":"。",",":"，","!":"！","?":"？",";":"；",":":"："};
 function g2z(text){
- let raw=text.trim();if(!raw)return{t:"（空）",d:[]};
- raw=raw.replace(/([.,!?;:。，！？；：])/g," $1 ");
- const tk=raw.split(/\s+/).filter(Boolean),out=[],d=[];
- let i=0;
- while(i<tk.length){
-  const w=tk[i];
-  if(/^[.,!?;:。，！？；：]$/.test(w)){const p=PM[w]||w;out.push(p);d.push([w,p,"标点"]);i++;continue;}
-  let mc=null,sp=1;
-  for(let n=Math.min(5,tk.length-i);n>=1;n--){const cand=tk.slice(i,i+n).join(" ");if(COMP[cand]){mc=cand;sp=n;break;}}
-  if(mc){out.push(COMP[mc]);d.push([mc,COMP[mc],"复合"]);i+=sp;continue;}
-  let aff="",b=w;
-  if(w.startsWith("nem-")){aff="nem-";b=w.slice(4);}else if(w.startsWith("we-")){aff="we-";b=w.slice(3);}
-  if(b.includes("-")){
-   const ps=b.split("-").filter(Boolean),zs=ps.map(p=>info(p).zh);
-   const z=(aff==="we-"? "专义/" : aff==="nem-"? "众/":"")+zs.join("+");
-   out.push(z);d.push([w,z,ps.map(p=>p+"("+info(p).zh+")").join("+")]);i++;continue;
+  let raw=text.trim();if(!raw)return{t:"（空）",d:[]};
+  raw=raw.replace(/([.,!?;:。，！？；：])/g," $1 ");
+  const tk=raw.split(/\s+/).filter(Boolean),out=[],d=[];
+  let i=0;
+  while(i<tk.length){
+    const w=tk[i];
+    if(/^[.,!?;:。，！？；：]$/.test(w)){const p=PM[w]||w;out.push(p);d.push([w,p,"标点"]);i++;continue;}
+    let mc=null,sp=1;
+    for(let n=Math.min(5,tk.length-i);n>=1;n--){const cand=tk.slice(i,i+n).join(" ");if(COMP[cand]){mc=cand;sp=n;break;}}
+    if(mc){out.push(COMP[mc]);d.push([mc,COMP[mc],"复合"]);i+=sp;continue;}
+    let aff="",b=w;
+    if(w.startsWith("nem-")){aff="nem-";b=w.slice(4);}else if(w.startsWith("we-")){aff="we-";b=w.slice(3);}
+    if(b.includes("-")){
+      const ps=b.split("-").filter(Boolean),zs=ps.map(p=>info(p).zh);
+      const z=(aff==="we-"? "专义/" : aff==="nem-"? "众/":"")+zs.join("+");
+      out.push(z);d.push([w,z,ps.map(p=>p+"("+info(p).zh+")").join("+")]);i++;continue;
+    }
+    const inf=info(b);let z=inf.zh;
+    if(aff==="nem-")z="众/"+z;
+    if(aff==="we-"){const m={ke:"吗",pi:"拿",si:"如果",su:"已",le:"将",wa:"行",ki:"手",ya:"的",ma:"比大",ni:"比小"};z=m[b]||("专义-"+z);}
+    out.push(z);d.push([w,z,inf.k]);i++;
   }
-  const inf=info(b);let z=inf.zh;
-  if(aff==="nem-")z="众/"+z;
-  if(aff==="we-"){const m={ke:"吗",pi:"拿",si:"如果",su:"已",le:"将",wa:"行",ki:"手",ya:"的",ma:"比大",ni:"比小"};z=m[b]||("专义-"+z);}
-  out.push(z);d.push([w,z,inf.k]);i++;
- }
- return{t:out.join(""),d};
+  return{t:out.join(""),d};
 }
 const TPL=[[/^棍母伟大$/,"no-ka-si-mo pa ma"],[/^我们走正道$/,"nemou la te pa"],[/^棍母人走正道$/,"lo-lu-an la te pa"],[/^答辩人不能走正道$/,"pe-an no ka la te pa"],[/^我想吃饭$/,"ou wi ku ko"],[/^我不想吃$/,"ou no wi ku ko"],[/^我是人$/,"ou an"],[/^这是好房子$/,"ti pa to"],[/^我的东西$/,"ou ya mo"],[/^三个人$/,"ga an"],[/^如果(.+?)[，,](.+)$/,(m)=>`we-si ${z2gClause(m[1])}, ${z2gClause(m[2])}`]];
 function z2gClause(s){s=s.trim();if(!s)return"";for(const [re,r] of TPL){const m=s.match(re);if(m)return typeof r==="function"?r(m):r;}const keys=Object.keys(RMAP).sort((a,b)=>b.length-a.length);let res=[],rem=s,gu=0;while(rem.length&&gu++<80){rem=rem.replace(/^[\s，,；;：:、]+/,"");if(!rem)break;let ok=false;for(const k of keys){if(rem.startsWith(k)){res.push(RMAP[k]);rem=rem.slice(k.length);ok=true;break;}}if(!ok)rem=rem.slice(1);}return res.join(" ");}
